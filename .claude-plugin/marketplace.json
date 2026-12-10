@@ -8,7 +8,8 @@
     {
       "name": "ova-motion",
       "source": "./plugins/ova-motion",
-      "description": "Draw and animate with Ova Motion: the egg MCP server (needs the egg CLI on PATH) plus the egg and cartoon-path-artist skills.",
+      "version": "0.4.0",
+      "description": "Draw and animate with Ova Motion: connects to your Ova Motion cloud projects (app.ovamotion.com/mcp, sign in once) and brings the egg and cartoon-path-artist skills.",
       "skills": [
         "./skills/egg",
         "./skills/cartoon-path-artist"
