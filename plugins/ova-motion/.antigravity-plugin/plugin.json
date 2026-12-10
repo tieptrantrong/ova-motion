@@ -1,0 +1,28 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "ova-motion",
+  "version": "0.3.0",
+  "description": "Draw characters, icons and interactive vector animations by asking: Ova Motion's tools, skills and checks for your agent.",
+  "author": {
+    "name": "Ova Motion",
+    "url": "https://ovamotion.com"
+  },
+  "homepage": "https://ovamotion.com",
+  "repository": "https://github.com/tieptrantrong/ova-motion",
+  "keywords": [
+    "animation",
+    "vector",
+    "motion",
+    "illustration",
+    "state-machine",
+    "rive"
+  ],
+  "displayName": "Ova Motion",
+  "logo": "assets/logo.png",
+  "suggestedPrompts": [
+    "Draw a friendly fox mascot and make it wave hello",
+    "Make an animated toggle switch with hover and press states",
+    "Design a set of four weather icons that gently loop"
+  ],
+  "license": "MIT OR Apache-2.0"
+}

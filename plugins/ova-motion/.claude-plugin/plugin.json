@@ -1,0 +1,31 @@
+{
+  "name": "ova-motion",
+  "displayName": "Ova Motion",
+  "version": "0.3.0",
+  "description": "Ova Motion: draw characters, icons and interactive vector animations by asking. Builds .eggproj projects with the Ova Motion (egg) tools, checks them, renders previews and exports runtime files.",
+  "author": {
+    "name": "Ova Motion",
+    "url": "https://ovamotion.com"
+  },
+  "homepage": "https://ovamotion.com",
+  "repository": "https://github.com/tieptrantrong/ova-motion",
+  "keywords": [
+    "animation",
+    "vector",
+    "rive",
+    "motion",
+    "illustration",
+    "state-machine"
+  ],
+  "mcpServers": {
+    "ova-motion": {
+      "command": "egg",
+      "args": [
+        "mcp"
+      ]
+    }
+  },
+  "experimental": {
+    "evals": "plugin-evals"
+  }
+}

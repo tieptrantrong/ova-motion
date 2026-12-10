@@ -1,0 +1,51 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "ova-motion",
+  "version": "0.3.0",
+  "description": "Draw characters, icons and interactive vector animations by asking: Ova Motion's tools, skills and checks for your agent.",
+  "author": {
+    "name": "Ova Motion",
+    "url": "https://ovamotion.com"
+  },
+  "homepage": "https://ovamotion.com",
+  "repository": "https://github.com/tieptrantrong/ova-motion",
+  "keywords": [
+    "animation",
+    "vector",
+    "motion",
+    "illustration",
+    "state-machine",
+    "rive"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Ova Motion",
+        "shortDescription": "Draw and animate by asking",
+        "longDescription": "Ova Motion is a vector animation editor (artboards, shapes, keyed animations, state machines). With this plugin your agent draws and animates in Ova Motion for you: describe a character, an icon, a button with hover and press states or a loading animation, and it builds the project shape by shape, checks it (lint for drawing and motion, rendered previews, filmstrips) and shows the result playing.\n\nLocally it works on .eggproj files through the egg command (egg mcp); with the cloud server it edits your Ova Motion cloud projects, and the changes appear live in the editor of anyone who has them open. Finished work exports to the Ova Motion runtimes, HTML5, GIF or video.",
+        "developerName": "Ova Motion",
+        "category": "Design",
+        "capabilities": [
+          "Draw vector characters, icons and scenes",
+          "Animate with keys, easing and state machines",
+          "Check drawings and motion with lint and previews",
+          "Play the result in the chat",
+          "Edit cloud projects live in the editor"
+        ],
+        "websiteURL": "https://ovamotion.com",
+        "supportURL": "https://ovamotion.com/support",
+        "privacyPolicyURL": "https://ovamotion.com/privacy",
+        "termsOfServiceURL": "https://ovamotion.com/terms",
+        "defaultPrompt": [
+          "Draw a friendly fox mascot and make it wave hello",
+          "Make an animated toggle switch with hover and press states",
+          "Design a set of four weather icons that gently loop"
+        ],
+        "brandColor": "#2563EB",
+        "composerIcon": "./assets/icon.png",
+        "logo": "./assets/logo.png"
+      }
+    }
+  },
+  "license": "MIT OR Apache-2.0"
+}

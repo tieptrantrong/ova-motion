@@ -1,0 +1,16 @@
+{
+  "description": "Ova Motion: before an agent says it is done, the projects it changed must have no lint errors (egg lint).",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CLAUDE_PLUGIN_ROOT}/hooks/check-projects.sh\"",
+            "timeout": 120
+          }
+        ]
+      }
+    ]
+  }
+}

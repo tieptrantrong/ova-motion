@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "ova-motion": {
+      "command": "egg",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

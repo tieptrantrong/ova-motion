@@ -1,0 +1,19 @@
+{
+  "name": "ova-motion",
+  "interface": {
+    "displayName": "Ova Motion"
+  },
+  "plugins": [
+    {
+      "name": "ova-motion",
+      "source": {
+        "source": "local",
+        "path": "./plugins/ova-motion"
+      },
+      "policy": {
+        "installation": "AVAILABLE"
+      },
+      "category": "Design"
+    }
+  ]
+}
