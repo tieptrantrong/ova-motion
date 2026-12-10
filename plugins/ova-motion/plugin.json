@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "ova-motion",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "Draw characters, icons and interactive vector animations by asking: Ova Motion's tools, skills and checks for your agent.",
   "author": {
     "name": "Ova Motion",

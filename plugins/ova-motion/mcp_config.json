@@ -1,10 +1,7 @@
 {
   "mcpServers": {
     "ova-motion": {
-      "command": "egg",
-      "args": [
-        "mcp"
-      ]
+      "serverUrl": "https://app.ovamotion.com/mcp"
     }
   }
 }

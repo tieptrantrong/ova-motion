@@ -2,11 +2,8 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
   "mcpServers": {
     "ova-motion": {
-      "type": "stdio",
-      "command": "egg",
-      "args": [
-        "mcp"
-      ]
+      "type": "streamable-http",
+      "url": "https://app.ovamotion.com/mcp"
     }
   }
 }

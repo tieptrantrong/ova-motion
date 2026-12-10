@@ -10,9 +10,12 @@ egg makes interactive vector animations: an **artboard** holds a tree of **shape
 from **inputs** the app or the pointer sets. A **view model** carries data the app binds to shapes.
 The editor saves `.eggproj` projects; apps play the baked `.egg` file.
 
-You change the artboard only through the `egg_*` tools. Through `egg-mcp` (Claude Code, Codex,
-Cursor…) the client adds a prefix to their names (`mcp__ova-motion__egg_add_shape`) and every call
-also takes `"file"`: the path of the `.eggproj`. Inside a script the functions take no `file`.
+You change the artboard only through the `egg_*` tools. Through an MCP server the client adds a
+prefix to their names (`mcp__ova-motion__egg_add_shape`). On the cloud server
+(`https://app.ovamotion.com/mcp`, what the plugin connects to) every call takes `"project"`: a cloud
+project id (`egg_list_projects`, `egg_new_project`); the changes show live in the web editor. On the
+local server (`egg mcp`) every call takes `"file"`: the path of the `.eggproj`. Inside a script the
+functions take neither.
 
 ## How to work
 
