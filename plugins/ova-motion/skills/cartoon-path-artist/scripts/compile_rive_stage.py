@@ -5,7 +5,7 @@ Features:
 - 2D Faux-3D Joystick Pointer Tracking (`[data-depth]`, `[data-foreshorten]`) with damped harmonic spring smoothing.
 - Real-Time Cubic Bezier Path Morphing (`[data-morph-states]`) with spring overshoot & mid-transition retargeting.
 - Hierarchical Bone Pose State Transitions (`[data-pivot]` + `[data-bone-states]`).
-- Built-in Inspector HUD (`◎ Khớp Rig`, `◈ Lớp Depth 2.5D`, `∿ Khung Path`).
+- Built-in Inspector HUD (`◎ Rig joints`, `◈ 2.5D depth layers`, `∿ Path frames`).
 - Dual output modes:
   * Default standalone `.html`: Zero external dependencies, works offline in any browser.
   * `--antigravity-embed`: Uses Antigravity allowlisted Tailwind + semantic CSS tokens for `<agent-embed>`.
@@ -540,9 +540,9 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
       {tabs_html}
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Khớp Rig</button>
+        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Rig joints</button>
         <button id="btn-toggle-depth" type="button" class="rive-hud-btn">◈ Depth 2.5D</button>
-        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Khung Path</button>
+        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Path frames</button>
       </div>
     </div>
 
@@ -561,7 +561,7 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
         <span class="text-[var(--muted-foreground)] font-medium">State Machine:</span>
         <div id="rive-state-pills" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
-      <span class="text-[var(--muted-foreground)]">Rê chuột xoay đầu 2.5D · Phím 1–4 đổi State</span>
+      <span class="text-[var(--muted-foreground)]">Move the pointer to turn the 2.5D head · Keys 1–4 change state</span>
     </div>
   </div>
   <script>{RUNTIME_JS}</script>
@@ -654,9 +654,9 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     <div class="bar">
       {tabs_html}
       <div class="pills">
-        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Khớp Rig</button>
+        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Rig joints</button>
         <button id="btn-toggle-depth" type="button" class="rive-hud-btn">◈ Depth 2.5D</button>
-        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Khung Path</button>
+        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Path frames</button>
       </div>
     </div>
     <div id="rive-stage-viewport" class="viewport">
@@ -671,7 +671,7 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
         <span>State Machine:</span>
         <div id="rive-state-pills" class="pills"></div>
       </div>
-      <span>Rê chuột xoay đầu 2.5D · Phím 1–4 đổi State</span>
+      <span>Move the pointer to turn the 2.5D head · Keys 1–4 change state</span>
     </div>
   </div>
   <script>{RUNTIME_JS}</script>

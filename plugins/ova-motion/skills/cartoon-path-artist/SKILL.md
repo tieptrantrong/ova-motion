@@ -10,7 +10,7 @@ description: >-
   self-drawing path animations. Includes zero-dependency Python geometry/shading engine
   (`cartoon_path_kit.py`), Bezier/filter auditor (`audit_cartoon_svg.py`), and fast `resvg` 6x
   vector-zoom visual QA (`render_and_inspect.py`). Activate whenever the user asks for Rive-style
-  vector characters/scenes, cartoon SVG `<path>` art, mascots, stickers, or "vẽ ảnh path đẹp / style Rive".
+  vector characters/scenes, cartoon SVG `<path>` art, mascots, stickers, or "beautiful path art / Rive style".
 ---
 
 # Cartoon Path Artist (v2 — Rive Marketplace & Studio Vector `<path>` Engine)
@@ -23,7 +23,7 @@ Design and render **commercial Rive-Marketplace & Studio-grade vector `<path>` i
 
 ## 1. Style Router — Pick the Right Visual Grammar
 
-Default to **Rive 2.5D Modes (`R1`–`R3`)** whenever the user asks for modern, polished, Rive-like, 2.5D, mascot, game/hero, or "ảnh path đẹp". Use **Classic 2D Editorial/Motion Modes (`C1`–`C4`)** when specifically asked for inked comic outlines, vinyl stickers, sketchy brush pen, or whiteboard stroke draw-on.
+Default to **Rive 2.5D Modes (`R1`–`R3`)** whenever the user asks for modern, polished, Rive-like, 2.5D, mascot, game/hero, or "beautiful path art". Use **Classic 2D Editorial/Motion Modes (`C1`–`C4`)** when specifically asked for inked comic outlines, vinyl stickers, sketchy brush pen, or whiteboard stroke draw-on.
 
 | Mode ID | Aesthetic & Inspiration | Primary Reference & Engine Primitives |
 |---|---|---|
