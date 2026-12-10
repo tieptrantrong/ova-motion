@@ -14,9 +14,12 @@ about 200 px tall; scale everything together.
 
 ## Characters
 
-Head on top of a rounded-rectangle or pear-shaped body; arms and legs as rounded rectangles or
-thick round-capped strokes; hands as circles. Arms start just under the head at the body's
-sides. Far limbs go behind the body (earlier in the order), near ones in front.
+Start from the pose, not the parts (`drawing/figure`): a line of action, the weight over one
+foot, the head and body turned 3/4. Then the masses: a head with a jaw, a ribcage and a pelvis
+(two masses, not one rectangle), limbs as tapered capsules that bend at elbows and knees,
+mitten hands with a thumb, wedge feet flat on the ground. Far limbs go behind the body (earlier
+in the order, darker), near ones in front and overlapping it. A figure of stacked ovals with
+four equal sausages is the default to avoid.
 
 ## Animals
 

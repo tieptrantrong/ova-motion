@@ -52,6 +52,8 @@ The pieces:
 - `art.eye{id, cx, cy, r, iris, look}`: white, iris, pupil and two glints; `look` aims it.
 - `art.capsule{id, x1, y1, r1, x2, y2, r2, color, pivot}`: a limb with no seam at the joint.
 - `art.shadow{id, cx, cy, rx, ry, opacity}`: the contact shadow that grounds a character.
+- `art.pixels{id, x, y, size, palette, rows}`: a pixel sprite from rows of characters
+  (`drawing/pixel-art`).
 - `art.group{id, pivot, ...}` nests pieces; `art.mix`, `art.shade`, `art.tint` make a ramp from one
   colour. Anything else: write the SVG yourself (`drawing/svg-markup`) and add it as a string.
 

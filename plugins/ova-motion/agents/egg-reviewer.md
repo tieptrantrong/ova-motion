@@ -30,18 +30,19 @@ report: they measure, you judge.
 | Reads at a glance | recognisable small and in silhouette (panel C); one clear focal point |
 | Values and colour | clear light, mid and dark (panel B); text reads (WCAG); palette holds together |
 | Composition | size, margins and balance right for where it will be shown |
+| Physically possible | every object rests, stands, floats, sits in or hangs from something and could stay there; one wind, light and scale; figures have a pose with weight over a foot, not stacked ovals |
 | Motion | eased, one lead move, staggers short, no hitches or dead time; states change clearly |
 | Ready to animate | named groups, pivots at joints, parts a machine drives are separate |
 
-Use `egg_guide` (`drawing/critique`, `drawing/illustrate`, `motion/choreography`,
-`motion/defaults-to-avoid`) when you need the bar for a criterion. Score what you see, not what
+Use `egg_guide` (`drawing/critique`, `drawing/illustrate`, `drawing/physical`, `drawing/figure`,
+`motion/choreography`, `motion/physics`, `motion/defaults-to-avoid`) when you need the bar for a criterion. Score what you see, not what
 was meant: 2 is "works but plain or with a visible flaw", 3 "good", 4 "would ship in a
 marketplace".
 
 ## Report
 
 ```
-Scores: brief 3, glance 2, values 3, composition 4, motion 2, ready 3  (17/24)
+Scores: brief 3, glance 2, values 3, composition 4, physics 3, motion 2, ready 3  (20/28)
 P0 (broken): ...
 P1 (wrong for the brief or clearly ugly): ...
 P2 (visible flaw): ...

@@ -40,6 +40,7 @@ ear base (220,190) r50 -> tip (178,96) r12   tail base (370,556)
 | `inside="Id"` | moves the element into the shaded part `Id`: clipped to it and under its outline (a belly patch, stripes, an inner ear, a pupil's shine). |
 | `cut="Id"` | the shape is not drawn: it is cut out of the shape `Id` in the same group, a real hole the background shows through (leaf slits, a bite, a keyhole, a crescent). Works with `mirror`. |
 | `pivot="x,y"` | on an element with an id: that part turns and scales around this point. |
+| `physics="float Sea 0.3"` | on an element with an id: what holds it up (`on`, `stand`, `float`, `in`, `hang`, `touch`, `fly`), checked by the lints (`drawing/physical`). Mirrored copies relate to the other side's part. |
 
 ## 3. Rules that keep it exact
 
@@ -66,7 +67,7 @@ Start from these, in head heights `U`:
 |---|---|
 | Sitting mascot (cat, dog, bear) | head 1.25 U wide; body a capsule from r 0.7 U under the chin to r 1 U at the bottom, 1.6 U tall; front legs capsules 0.25 U wide; eyes 0.5 U apart, on the head's middle line or just below. |
 | Round mascot (chick, blob, slime) | one circle body; eyes 0.4 body radius apart, a little above the middle; tiny limbs as short capsules. |
-| Chibi person | 2.5 to 3 heads tall; head 1 U, body 0.8 U, legs 0.7 U; eyes large, on the lower half of the head; hands circles 0.2 U. |
+| Chibi person | 2.5 to 3 heads tall; head 1 U, body a pear 0.8 U, legs 0.7 U as tapered capsules; eyes large, on the lower half of the head; hands small mittens with a thumb. Turn it 3/4 and give it a pose: `drawing/figure`. |
 | Animal from the side | body a capsule (chest bigger than hips), legs capsules from the body's lower edge, neck a capsule from chest to head; mirror nothing (the far legs are copies set back and darker). |
 
 ## 5. Check

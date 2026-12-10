@@ -8,7 +8,7 @@
     {
       "name": "ova-motion",
       "source": "./plugins/ova-motion",
-      "version": "0.4.0",
+      "version": "0.5.0",
       "description": "Draw and animate with Ova Motion: connects to your Ova Motion cloud projects (app.ovamotion.com/mcp, sign in once) and brings the egg and cartoon-path-artist skills.",
       "skills": [
         "./skills/egg",

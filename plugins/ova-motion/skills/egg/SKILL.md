@@ -10,12 +10,9 @@ egg makes interactive vector animations: an **artboard** holds a tree of **shape
 from **inputs** the app or the pointer sets. A **view model** carries data the app binds to shapes.
 The editor saves `.eggproj` projects; apps play the baked `.egg` file.
 
-You change the artboard only through the `egg_*` tools. Through an MCP server the client adds a
-prefix to their names (`mcp__ova-motion__egg_add_shape`). On the cloud server
-(`https://app.ovamotion.com/mcp`, what the plugin connects to) every call takes `"project"`: a cloud
-project id (`egg_list_projects`, `egg_new_project`); the changes show live in the web editor. On the
-local server (`egg mcp`) every call takes `"file"`: the path of the `.eggproj`. Inside a script the
-functions take neither.
+You change the artboard only through the `egg_*` tools (an MCP client may prefix their names).
+Every call takes `"project"` (a cloud project id, `egg_list_projects`) on the cloud server, or
+`"file"` (an `.eggproj` path) on the local one (`egg mcp`); script functions take neither.
 
 ## How to work
 
@@ -30,10 +27,9 @@ functions take neither.
 3. **Check**: `egg_validate` after building or changing a state machine; `egg_render` to look at the
    result (`time` and `animation` for a moment; `filmstrip: true` for a strip of frames, with
    `machine` and `steps` for a state machine); `egg_lint_drawing` and `egg_lint_motion` to measure.
-4. **Answer** in a sentence or two: what you changed, and anything you could not do. Not done
-   without proof: say you are done only after a fresh render and the lints, with every error
-   fixed and any warning left explained. A reviewer agent (`egg-reviewer`), where there is one,
-   gives a second opinion on bigger work.
+4. **Answer** in a sentence or two: what you changed, and anything you could not do. Done only
+   after a fresh render and the lints, every error fixed and any warning explained. A reviewer
+   agent (`egg-reviewer`), where there is one, gives a second opinion on bigger work.
 
 ## Drawing
 
@@ -42,16 +38,23 @@ For any request to draw (icons, illustrations, characters, scenes, logos, UI), f
 detail, look again. Write SVG and `egg_import_svg` it for anything with many parts; give every
 moving part a named group so it can be animated. Characters and anything symmetric or shaded
 are **constructed** (`drawing/construct`): anchors first, then parts placed by relation
-(capsules, mirrors, one light, pivots at the joints), never by guessed points.
+(capsules, mirrors, one light, pivots at the joints), never by guessed points. Figures start
+from a pose, not ovals (`drawing/figure`). Scenes must be physically possible
+(`drawing/physical`): give each object a `physics` relation (on, stand, float, in, hang, touch,
+fly) and the lints check it.
 
-For anything new and larger than an icon, write a **direction** first (`drawing/direction`):
-the world, a named palette, shape language, light, a motion personality and the one bold place,
-then check it is not the picture every similar request would get. Avoid the generated-looking
+For anything new and larger than an icon, write a **direction** first (`drawing/direction`),
+and check it is not the picture every similar request would get. Avoid the generated-looking
 defaults in `drawing/defaults-to-avoid` and `motion/defaults-to-avoid` unless asked for.
 
 For motion that should look designed (intros, explainers, reveals, onboarding), write the thesis,
 cast and timeline, then the beats, with the moves of `motion/choreography` and the numbers of one
-`motion/personality`. Look at motion as frames, not one still, before calling it done.
+`motion/personality`. Weight moves by `motion/physics`. Look at motion as frames, not one still,
+before calling it done.
+
+Games: rules in a node script (`egg_add_script`), state in the view model, input from listeners
+(`games/design`, `games/scripting`, `recipes/pixel-game`); 8-bit art with `drawing/pixel-art`.
+Stories: plan in text first (`stories/craft`), then build (`stories/build`).
 
 ## Ground rules
 
@@ -75,36 +78,32 @@ Read the one you need with `egg_guide` (`topic` as below; without a topic it lis
 | `concepts/layout` | auto layout (row, column, grid), pins for resizing frames |
 | `concepts/rigging` | bones, skinning, IK, constraints |
 | `drawing/process` | how to draw anything: brief, block in, look, fix, detail |
-| `drawing/brief` | turning a request into a brief, when to ask, options, matching what exists |
+| `drawing/brief` | a request into a brief, when to ask, options, matching what exists |
 | `drawing/svg-markup` | writing SVG for egg_import_svg: what comes in, ids, structure |
-| `drawing/construct` | precise characters and symmetric drawings: anchors, capsules, mirror, cel shading, pivots |
+| `drawing/construct` | precise symmetric drawings: anchors, capsules, mirror, cel shading, pivots |
+| `drawing/physical` | what holds each part up (`physics`), wind, light, scale, depth |
+| `drawing/figure` | people and animals with depth: pose, weight, 3/4 view, tapered limbs, hands |
+| `drawing/pixel-art` | 8-bit: grid, palettes, `art.pixels`, frames |
+| `stories/craft` | premise, beats, characters, pages, choices, words |
+| `stories/build` | pages, page animations, a page-turning machine |
+| `games/design` | a small game: loop, feel, jumps, input, levels, screens, done |
+| `games/scripting` | node scripts for game rules: step, input, draw, hits, tile maps |
 | `drawing/composition` | space, focus, balance, proportions, depth |
 | `drawing/color` | palettes, value, cel shading, matching the artboard |
-| `drawing/styles` | rules for line icons, glyphs, flat, glossy UI, isometric, mascots, logos, scenes |
+| `drawing/styles` | line icons, glyphs, flat, glossy UI, isometric, mascots, logos, scenes |
 | `drawing/construction` | faces, characters, animals, plants, buildings, weather, UI pieces from simple shapes |
 | `drawing/animation-ready` | groups, pivots, faces, strokes and layers that animate well |
-| `drawing/direction` | the direction before building: world, named palette, shape, light, motion, the bold place; directions for open requests |
-| `drawing/defaults-to-avoid` | generated-looking defaults (dark void, glow, centred, generic faces) and what to do instead |
+| `drawing/direction` | the direction before building: world, palette, shape, light, motion, the bold place |
+| `drawing/defaults-to-avoid` | generated-looking defaults (dark void, glow, centred, generic faces) |
 | `drawing/critique` | how to look at your drawing and the checklist |
-| `drawing/brand` | BRAND.md: the product's look and motion kept across projects; what to ask, when to write it |
-| `drawing/illustrate` | mascots, rigs and illustrated scenes: pick a style, build with `art` pieces, judge on the QA board |
-| `drawing/house-style` | style kits (palette, outline, light) and the character contract every cast member keeps |
-| `motion/choreography` | motion that looks designed: thesis and cast, timeline, beats, named moves, character layers, interaction, continuity between states |
-| `motion/personality` | playful, cozy, calm, premium, energetic as numbers: durations, eases, overshoot, stagger, follow-through |
-| `motion/defaults-to-avoid` | generated-looking motion (fade up on everything, even stagger, pop from 0, idle breathing) and what to do instead |
-| `recipes/hover-button` | a button that reacts to hover and press |
-| `recipes/toggle-switch` | an on/off switch driven by a click |
-| `recipes/loading-spinner` | a looping spinner with a trim-path arc |
-| `recipes/list-of-cards` | cards drawn from a view model list |
-| `recipes/bone-arm` | a two-bone arm that bends toward a target |
-| `recipes/icon-set` | four matching line icons |
-| `recipes/flat-character` | a flat character with named, pivoted parts |
-| `recipes/scene-layers` | an outdoor scene in depth layers |
-| `recipes/logo-mark` | a geometric logo mark with a wordmark |
-| `recipes/mascot` | a constructed, cel-shaded mascot with mirrored parts and pivots at the joints |
-| `recipes/ovling` | a cast character drawn to a style kit and rigged to the character contract |
-| `recipes/learning-game` | a game for young children that takes lessons as JSON and reports each question and answer |
-| `recipes/ui-card` | a profile card in the glossy UI style |
+| `drawing/brand` | BRAND.md: the product's look and motion kept across projects |
+| `drawing/illustrate` | mascots, rigs and scenes: a style, `art` pieces, the QA board |
+| `drawing/house-style` | style kits and the character contract every cast member keeps |
+| `motion/choreography` | designed motion: thesis, cast, timeline, beats, named moves |
+| `motion/personality` | playful, cozy, calm, premium, energetic as numbers |
+| `motion/physics` | gravity, jumps, squash, weight, springs, floating, arcs, walks in numbers |
+| `motion/defaults-to-avoid` | generated-looking motion (fade up on everything, even stagger, pop from 0) |
+| `recipes/...` | worked examples: `recipes/hover-button`, `recipes/toggle-switch`, `recipes/loading-spinner`, `recipes/list-of-cards`, `recipes/bone-arm`, `recipes/icon-set`, `recipes/flat-character`, `recipes/scene-layers`, `recipes/logo-mark`, `recipes/mascot`, `recipes/ovling`, `recipes/pixel-game`, `recipes/picture-book`, `recipes/learning-game`, `recipes/ui-card` |
 | `reference/tools` | every tool in one table |
 | `reference/pitfalls` | mistakes that look fine but do not work |
 | `reference/scripting` | egg_run_script: many changes in one Luau script, results, dry runs, patterns |

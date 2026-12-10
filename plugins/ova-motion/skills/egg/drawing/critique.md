@@ -21,11 +21,14 @@ three rounds are usually enough.
 ## The checklist
 
 1. **Recognisable**: at a glance, and small, is it the thing asked for?
-2. **Attached**: parts that should touch do (arms on the body, roof on the walls); nothing
-   floats by accident.
+2. **Physically possible**: parts that should touch do (arms on the body, roof on the walls);
+   every object rests, stands, floats, sits in or hangs from something, as its `physics`
+   relation says (lint: "rests on", "floats in", "is in"); one wind, one light, one scale
+   (`drawing/physical`).
 3. **Visible**: nothing is hidden under a later opaque shape or the same colour as what is
    under it (lint: "hidden under", "almost the same colour").
-4. **Proportions**: head to body, door to house, eyes to face, as the style wants.
+4. **Proportions and pose**: head to body, door to house, eyes to face, as the style wants;
+   figures have a line of action, weight over a foot, tapered limbs (`drawing/figure`).
 5. **Contrast**: parts separate from each other and from the background; in grey they still
    read (value differs, not only hue).
 6. **Order**: back to front is right (eyes over the face, far arm behind the body).
