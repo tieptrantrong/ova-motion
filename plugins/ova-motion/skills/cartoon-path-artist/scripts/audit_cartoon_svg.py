@@ -1031,7 +1031,7 @@ def analyze_scene(root: ET.Element, viewbox: Tuple[float, float, float, float], 
     if lum_w:
         lo, hi = weighted_pct(lum_w, 0.08), weighted_pct(lum_w, 0.92)
         value_range = luminance_ratio(hi, lo)
-        if value_range < 1.9 and mode in ("rive", "cartoon"):
+        if value_range < 1.9 and mode in ("studio", "cartoon"):
             findings.append({
                 "severity": "warning",
                 "code": "flat-values",
@@ -1432,10 +1432,10 @@ def audit_svg(
             "code": "draw-on-contract",
             "message": "Mode 'draw-on' expects stroked <path pathLength='1' ...> elements for self-drawing animation",
         })
-    if mode == "rive" and gradient_count == 0:
+    if mode == "studio" and gradient_count == 0:
         warnings.append({
-            "code": "rive-flat-warning",
-            "message": "Mode 'rive' expects 2.5D <linearGradient>/<radialGradient> sculptural fills rather than flat hex fills alone",
+            "code": "ova-flat-warning",
+            "message": "Mode 'studio' expects 2.5D <linearGradient>/<radialGradient> sculptural fills rather than flat hex fills alone",
         })
 
     # Contrast & composition pass
@@ -1520,7 +1520,7 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Audit SVG <path> geometry smoothness and cartoon craft rules")
     ap.add_argument("svg", type=Path, help="Input .svg file to audit")
     ap.add_argument("--prefix", type=str, default=None, help="Expected scoped ID prefix (e.g. 'fox-')")
-    ap.add_argument("--mode", choices=["cartoon", "draw-on", "rive"], default="cartoon", help="Validation profile")
+    ap.add_argument("--mode", choices=["cartoon", "draw-on", "studio"], default="cartoon", help="Validation profile")
     ap.add_argument("--xray", type=Path, default=None, help="Write Bezier handle & defect X-Ray overlay SVG")
     ap.add_argument("--json", action="store_true", help="Print full report as JSON")
     ap.add_argument("--strict", action="store_true", help="Exit non-zero on warnings as well as errors")

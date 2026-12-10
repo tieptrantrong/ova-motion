@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Example 06 (Rive Mode R1 + R4: `rive-clay-plush` + State Badges) — Owly 3D Plush Mascot.
+"""Example 06 (Studio Mode R1 + R4: `clay-plush` + State Badges) — 3D Plush Owl Mascot.
 
-Inspired by `Owly: interactive owl mascot` & `Character poses` on Rive Marketplace:
+Highlights:
 - Lineless 2.5D lavender-periwinkle spherical plush sculpting with grazing bounce rim
 - 3 overlapping rows of 3D embossed scalloped pearl chest feathers with soft elevation shadows
-- 5-layer glassy inset 3D eyes (`rive_glossy_eye`) inside a sculpted heart-arch cream face mask
-- Puffy 3D gradient golden talons + 3 Rive State-Machine mood selector pills!
+- 5-layer glassy inset 3D eyes (`studio_glossy_eye`) inside a sculpted heart-arch cream face mask
+- Puffy 3D gradient golden talons + 3 State-Machine mood selector pills!
 """
 
 from __future__ import annotations
@@ -19,17 +19,17 @@ sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import cartoon_path_kit as K
 
 
-def build_plush_owly() -> str:
-    pal = K.PALETTES["rive-plush-mascot"]
-    cv = K.CartoonCanvas(prefix="owly", width=480, height=360, title="Owly 3D Plush Mascot — Rive Marketplace Style")
+def build_plush_owl() -> str:
+    pal = K.PALETTES["plush-mascot"]
+    cv = K.CartoonCanvas(prefix="owl", width=480, height=360, title="3D Plush Owl Mascot — Studio 2.5D Style")
 
     blur_ao = cv.add_blur_filter("ao", std_dev=5.0)
     blur_sub = cv.add_blur_filter("sub", std_dev=9.0)
     blur_feath = cv.add_blur_filter("feath", std_dev=2.4)
 
-    # 1. Sleek Rive Dark Midnight Studio Stage + Soft Periwinkle Spotlight
+    # 1. Sleek Dark Midnight Studio Stage + Soft Periwinkle Spotlight
     cv.add(
-        cv.rive_stage_backdrop(
+        cv.studio_stage_backdrop(
             top_color=pal["bg_top"],
             bottom_color=pal["bg_bot"],
             angle_deg=115.0,
@@ -40,7 +40,7 @@ def build_plush_owly() -> str:
             spotlight_ry=155.0,
         )
     )
-    cv.add(cv.rive_contact_shadow(208, 314, rx=74, ry=12, color="#05060d", opacity=0.68, blur_std=8.0))
+    cv.add(cv.studio_contact_shadow(208, 314, rx=74, ry=12, color="#05060d", opacity=0.68, blur_std=8.0))
 
     # 2. 3D Plush Gradients (Key light from upper-left `(0.34, 0.26)`)
     body_grad = cv.add_clay_sphere_gradient(
@@ -95,10 +95,10 @@ def build_plush_owly() -> str:
         tension=0.88,
     )
     cv.add(
-        K.rive_rig_bone_group(
-            "owly-wing-l",
+        K.studio_rig_bone_group(
+            "owl-wing-l",
             pivot=(136, 180),
-            children_svg=cv.rive_clay_shape(
+            children_svg=cv.studio_clay_shape(
                 wing_l_d,
                 wing_far_grad,
                 rim_light=((2.2, 1.8), "#e5e9ff", 0.72, None),
@@ -120,10 +120,10 @@ def build_plush_owly() -> str:
         [(240, 94), (264, 68), (282, 68), (278, 84), (285, 88), (270, 112)],
         tension=0.80,
     )
-    cv.add(cv.rive_clay_shape(ear_l_d, ear_grad, el_id="owly-ear-l"))
-    cv.add(cv.rive_clay_shape(ear_r_d, ear_grad, el_id="owly-ear-r"))
+    cv.add(cv.studio_clay_shape(ear_l_d, ear_grad, el_id="owl-ear-l"))
+    cv.add(cv.studio_clay_shape(ear_r_d, ear_grad, el_id="owl-ear-r"))
 
-    # 4. Plump 3D Plush Owl Body (tilted slightly +6 deg for charming Rive personality!)
+    # 4. Plump 3D Plush Owl Body (tilted slightly +6 deg for charming personality!)
     body_d = K.smooth_closed_path(
         [
             (212, 74),   # crown
@@ -147,18 +147,18 @@ def build_plush_owly() -> str:
         f"</g>"
     )
     cv.add(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             body_d,
             fill_paint=body_grad,
             ao_shadow=((-9.0, -9.0), "#2c3475", 0.36, blur_ao),
             inner_details_svg=wing_cast_ao,
             rim_light=((2.2, 2.0), "#eef1ff", 0.62, blur_feath),
-            el_id="owly-body",
+            el_id="owl-body",
         )
     )
     # Re-layer ear tufts smoothly over upper crown edge so rim light never cuts across ear bases
-    cv.add(cv.rive_clay_shape(ear_l_d, ear_grad, rim_light=((1.6, 1.4), "#ffffff", 0.55, blur_feath), el_id="owly-ear-l-top"))
-    cv.add(cv.rive_clay_shape(ear_r_d, ear_grad, rim_light=((1.4, 1.4), "#dce2ff", 0.42, blur_feath), el_id="owly-ear-r-top"))
+    cv.add(cv.studio_clay_shape(ear_l_d, ear_grad, rim_light=((1.6, 1.4), "#ffffff", 0.55, blur_feath), el_id="owl-ear-l-top"))
+    cv.add(cv.studio_clay_shape(ear_r_d, ear_grad, rim_light=((1.4, 1.4), "#dce2ff", 0.42, blur_feath), el_id="owl-ear-r-top"))
 
     # 5. Embossed Pearl Belly & 3 Layered Scalloped Plush Feather Rows!
     belly_d = K.smooth_closed_path(
@@ -183,12 +183,12 @@ def build_plush_owly() -> str:
             belly_feathers.append(f'<path d="{K.ellipse_path(cx_f, cy_f, frx, fry)}" fill="{feather_scale_grad}"/>')
 
     cv.add(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             belly_d,
             fill_paint=face_cream_grad,
             inner_details_svg="".join(belly_feathers),
             ao_shadow=((-5.0, -6.0), "#9da8db", 0.34, blur_ao),
-            el_id="owly-belly",
+            el_id="owl-belly",
         )
     )
 
@@ -215,18 +215,18 @@ def build_plush_owly() -> str:
         f"</g>"
     )
     cv.add(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             mask_d,
             fill_paint=face_cream_grad,
             subsurface_svg=blush_sub,
             ao_shadow=((-4.0, -4.0), "#a8b4e4", 0.32, blur_feath),
-            el_id="owly-face-mask",
+            el_id="owl-face-mask",
         )
     )
 
     # 5-Layer 3D Glassy Eyes (left slightly tilted & oversized for irresistible appeal!)
     cv.add(
-        cv.rive_glossy_eye(
+        cv.studio_glossy_eye(
             "left",
             cx=182.0,
             cy=142.0,
@@ -240,7 +240,7 @@ def build_plush_owly() -> str:
         )
     )
     cv.add(
-        cv.rive_glossy_eye(
+        cv.studio_glossy_eye(
             "right",
             cx=237.0,
             cy=145.0,
@@ -259,7 +259,7 @@ def build_plush_owly() -> str:
     cv.add(K.svg_path(mouth_cav_d, fill="#8c3318"))
     cv.add(K.svg_path(K.ellipse_path(209.5, 172, 5.5, 4.0), fill="#f26d5b"))
     upper_beak_d = K.smooth_closed_path([(197, 157), (210, 147), (222, 158), (210, 165)], tension=0.82)
-    cv.add(cv.rive_clay_shape(upper_beak_d, beak_grad, rim_light=((1.4, 1.4), "#fff3c4", 0.75, None)))
+    cv.add(cv.studio_clay_shape(upper_beak_d, beak_grad, rim_light=((1.4, 1.4), "#fff3c4", 0.75, None)))
 
     # 7. Near Right Plush Wing & 6 Puffy 3D Golden Talons (3 per foot!)
     wing_r_d = K.smooth_closed_path(
@@ -267,10 +267,10 @@ def build_plush_owly() -> str:
         tension=0.88,
     )
     cv.add(
-        K.rive_rig_bone_group(
-            "owly-wing-r",
+        K.studio_rig_bone_group(
+            "owl-wing-r",
             pivot=(274, 186),
-            children_svg=cv.rive_clay_shape(
+            children_svg=cv.studio_clay_shape(
                 wing_r_d,
                 wing_near_grad,
                 ao_shadow=((-4.5, -4.5), "#3e499c", 0.35, blur_feath),
@@ -285,7 +285,7 @@ def build_plush_owly() -> str:
         for t_idx, (dx_off, rot_a) in enumerate(zip((-11.0, 0.0, 11.0), rot_list)):
             td = K.ellipse_path(fx + dx_off, base_y + (1.5 if t_idx == 1 else 0.0), 7.4, 9.6, rot_deg=rot_a)
             talons.append(
-                cv.rive_clay_shape(
+                cv.studio_clay_shape(
                     td,
                     beak_grad,
                     ao_shadow=((-2.2, -2.5), "#8c3b08", 0.35, None),
@@ -294,7 +294,7 @@ def build_plush_owly() -> str:
             )
     cv.add_group("talons", talons)
 
-    # 8. Rive Interactive State-Machine Mood Selector Dock (right column, authentic Rive showcase UI!)
+    # 8. Interactive State-Machine Mood Selector Dock (right column)
     dock_bg = K.rounded_box_path(348, 96, 102, 164, rx=18.0)
     cv.add(K.svg_path(dock_bg, fill="#15182c", stroke="#2e355e", stroke_width=1.4, fill_opacity=0.86))
 
@@ -321,7 +321,7 @@ def build_plush_owly() -> str:
 
 def main() -> None:
     out = Path(__file__).with_suffix(".svg")
-    out.write_text(build_plush_owly(), encoding="utf-8")
+    out.write_text(build_plush_owl(), encoding="utf-8")
     print(f"Wrote {out}")
 
 

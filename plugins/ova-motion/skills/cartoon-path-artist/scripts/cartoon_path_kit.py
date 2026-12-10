@@ -118,8 +118,8 @@ PALETTES = {
         "mint": "#38d399",
         "slate": "#94a3b8",
     },
-    # Rive Marketplace Signature Palettes (Lineless 2.5D Clay, Rim-Lit Dark Stage, Atmospheric Worlds)
-    "rive-sobo-forest": {
+    # Studio 2.5D Signature Palettes (Lineless 2.5D Clay, Rim-Lit Dark Stage, Atmospheric Worlds)
+    "forest-spirit": {
         "bg_top": "#b8b46e",
         "bg_mid": "#6f8858",
         "bg_bot": "#314c3c",
@@ -137,7 +137,7 @@ PALETTES = {
         "eye_dark": "#231918",
         "eye_amber": "#8c4a27",
     },
-    "rive-plush-mascot": {
+    "plush-mascot": {
         "bg_top": "#1c2038",
         "bg_bot": "#0e101d",
         "plush_light": "#d6dcff",
@@ -154,7 +154,7 @@ PALETTES = {
         "eye_iris": "#353b6e",
         "rim_cyan": "#a5f3fc",
     },
-    "rive-neon-rig": {
+    "neon-rig": {
         "stage_center": "#3b2d4a",
         "stage_edge": "#171624",
         "skin_light": "#ffcfb8",
@@ -173,7 +173,7 @@ PALETTES = {
         "rim_cyan": "#5ce1e6",
         "rim_warm": "#ffb86c",
     },
-    "rive-aquarium-world": {
+    "aquarium-world": {
         "water_top": "#3559b8",
         "water_mid": "#1e3278",
         "water_deep": "#0f1842",
@@ -188,7 +188,7 @@ PALETTES = {
         "coral_purple": "#6d529e",
         "kelp_teal": "#2d8a78",
     },
-    "rive-jctoon-winter": {
+    "winter-rig": {
         "sky_top": "#19d3f3",
         "sky_mid": "#0ca6d4",
         "sky_bot": "#0a74a6",
@@ -545,7 +545,7 @@ def superellipse_path(
     rot_deg: float = 0.0,
     num_anchors: int = 12,
 ) -> str:
-    """G1-smooth Cubic-Bezier squircle / superellipse (`|x/rx|^n + |y/ry|^n = 1`) for Rive heads, visors & badges."""
+    """G1-smooth Cubic-Bezier squircle / superellipse (`|x/rx|^n + |y/ry|^n = 1`) for character heads, visors & badges."""
     exp = 2.0 / max(0.6, n)
     pts: List[Point] = []
     m = max(8, num_anchors)
@@ -564,7 +564,7 @@ def filleted_polygon_path(
     radii: Union[float, Sequence[float]] = 10.0,
     closed: bool = True,
 ) -> str:
-    """JcToon-style variable-radius corner-filleted polygon/polyline with exact G1 circular Cubic-Bezier arcs!
+    """variable-radius corner-filleted polygon/polyline with exact G1 circular Cubic-Bezier arcs!
 
     `radii` can be a single float or per-vertex `[r_0, r_1, ...]`. Adjacent setbacks are proportionally
     clamped per edge so fillets NEVER overlap or self-intersect even when radii exceed edge lengths.
@@ -942,7 +942,7 @@ def spine_bend_path(
     spine_pts: Sequence[Point],
     max_seg_len: float = 12.0,
 ) -> str:
-    """2D Rive-Mesh-style Spine Deformer: bends flat artwork `(x in [x0,x1], y around y_center)` along `spine_pts`!
+    """2D Mesh-style Spine Deformer: bends flat artwork `(x in [x0,x1], y around y_center)` along `spine_pts`!
 
     Uses arc-length-parameterized Cubic Bezier spine lookup so patterns (scarf stripes, wing feathers, fish scales)
     curve organically without stretching distortion or kinks.
@@ -997,7 +997,7 @@ def ffd_warp_path(
     lattice: Sequence[Sequence[Point]],
     max_seg_len: float = 12.0,
 ) -> str:
-    """2D Bernstein Tensor-Product Free-Form Deformation (`R x C` control grid — Rive Mesh Lattice in pure Python!).
+    """2D Bernstein Tensor-Product Free-Form Deformation (`R x C` control grid — mesh lattice in pure Python!).
 
     `lattice[row][col]` gives deformed world coordinates for grid rows `v in [0..1]` (top->bottom)
     and cols `u in [0..1]` (left->right) across `bbox = (x, y, w, h)`.
@@ -1044,7 +1044,7 @@ def match_morph_states(
     """Normalize N arbitrary single-contour `<path>` expressions into 100% topology-matched Cubic Bezier paths!
 
     Uses iterative De Casteljau splitting of longest segments + consistent winding + cyclic start-vertex
-    alignment so Rive/JS/CSS state machines can smoothly morph expressions at 60fps without twisting.
+    alignment so Ova Motion/JS/CSS state machines can smoothly morph expressions at 60fps without twisting.
     """
     parsed: Dict[str, Tuple[List[CubicSeg], bool]] = {}
     max_n = target_segments or 8
@@ -1639,7 +1639,7 @@ class CartoonCanvas:
 
     `profile`:
       - `'standalone'` (default): Full SVG filters (`userSpaceOnUse` Gaussian blurs, tactile clay grain, CSS idle life).
-      - `'rive-editor'`: Filter-free & CSS-free hierarchical vector export ready to drag straight into Rive Editor / Figma!
+      - `'editor'`: Filter-free & CSS-free hierarchical vector export ready to drag straight into Ova Motion / Figma!
     """
 
     prefix: str
@@ -1656,8 +1656,8 @@ class CartoonCanvas:
         p = self.prefix.strip().rstrip("-")
         if not p:
             raise ValueError("CartoonCanvas requires a short non-empty ID prefix, e.g. 'fox' or 'cat'")
-        if self.profile not in ("standalone", "rive-editor"):
-            raise ValueError(f"Unknown profile='{self.profile}' (expected 'standalone' or 'rive-editor')")
+        if self.profile not in ("standalone", "editor"):
+            raise ValueError(f"Unknown profile='{self.profile}' (expected 'standalone' or 'editor')")
         self.prefix = p
 
     def scoped_id(self, name: str) -> str:
@@ -1672,7 +1672,7 @@ class CartoonCanvas:
         self.defs.append(f'<clipPath id="{cid}"><path d="{d}"/></clipPath>')
         return cid
 
-    # --- Rive Marketplace 2.5D Gradient, Blur, Subsurface, Rim-Light & Rig Helpers ---
+    # --- Studio 2.5D Gradient, Blur, Subsurface, Rim-Light & Rig Helpers ---
 
     def add_linear_gradient(
         self,
@@ -1718,7 +1718,7 @@ class CartoonCanvas:
         light_xy: Point = (0.34, 0.28),
         radius: float = 0.78,
     ) -> str:
-        """Rive *Sobo* / *Owly* 4-stop off-center 3D spherical clay `<radialGradient>`.
+        """4-stop off-center 3D spherical clay `<radialGradient>`.
 
         Includes optional 4th `bounce_hex` stop at the grazing shadow rim for plush 3D bounce light!
         """
@@ -1763,11 +1763,11 @@ class CartoonCanvas:
     def add_blur_filter(self, name: str, std_dev: float = 6.0) -> Optional[str]:
         """Artboard-wide `userSpaceOnUse` Gaussian blur filter — NEVER clips flat ground shadows or tiny orbs!
 
-        In `profile='rive-editor'`, returns `'__rive_feather__'` sentinel without emitting `<filter>` so downstream
+        In `profile='editor'`, returns `'__feather__'` sentinel without emitting `<filter>` so downstream
         helpers automatically render pure multi-band vector alpha feathering instead!
         """
-        if self.profile == "rive-editor":
-            return "__rive_feather__"
+        if self.profile == "editor":
+            return "__feather__"
         fid = self.scoped_id(f"flt-{name}")
         pad = max(80, int(math.ceil(std_dev * 5)))
         self.defs.append(
@@ -1786,12 +1786,12 @@ class CartoonCanvas:
         opacity: float = 0.075,
         seed: int = 7,
     ) -> Optional[str]:
-        """Tactile Rive vinyl/clay/plush micro-grain `<feTurbulence>` filter (eliminates sterile airbrush banding!).
+        """Tactile vinyl/clay/plush micro-grain `<feTurbulence>` filter (eliminates sterile airbrush banding!).
 
         Masked strictly to `SourceGraphic` alpha so transparent or stage backgrounds stay clean.
-        Automatically disabled (`None`) when `profile='rive-editor'`.
+        Automatically disabled (`None`) when `profile='editor'`.
         """
-        if self.profile == "rive-editor":
+        if self.profile == "editor":
             return None
         fid = self.scoped_id(f"flt-{name}")
         self.defs.append(
@@ -1815,13 +1815,13 @@ class CartoonCanvas:
         """Compute an automatic inner rim-light OR inner clay shadow on ANY arbitrary `<path d='...'>`!
 
         Uses an even-odd bounding knockout shifted by `shift = (dx, dy)` inside `d`'s clip-path:
-        - `shift = (+2.4, +2.4)` with bright color & `blur=None` -> razor-crisp top-left Rive Rim-Light!
+        - `shift = (+2.4, +2.4)` with bright color & `blur=None` -> razor-crisp top-left rim light!
         - `shift = (-7.0, -8.0)` with dark color & `blur_filter_id` -> lush 3D plush inner AO shadow!
-        In `profile='rive-editor'`, replaces `<filter>` blur with 4 concentric alpha-feathered vector bands!
+        In `profile='editor'`, replaces `<filter>` blur with 4 concentric alpha-feathered vector bands!
         """
         pad = 80.0
         outer_box = f"M{-pad},{-pad}H{self.width + pad}V{self.height + pad}H{-pad}Z"
-        if blur_filter_id == "__rive_feather__":
+        if blur_filter_id == "__feather__":
             bands = []
             for mult, w_op in ((0.45, 0.34), (0.80, 0.28), (1.18, 0.22), (1.58, 0.16)):
                 bx, by = fmt(shift[0] * mult), fmt(shift[1] * mult)
@@ -1842,7 +1842,7 @@ class CartoonCanvas:
             f"</g>"
         )
 
-    def rive_clay_shape(
+    def studio_clay_shape(
         self,
         d: str,
         fill_paint: str,
@@ -1852,7 +1852,7 @@ class CartoonCanvas:
         inner_details_svg: str = "",
         el_id: Optional[str] = None,
     ) -> str:
-        """Signature Lineless 2.5D Rive Clay/Plush `<path>` Sculptor (*Sobo*, *Owly*, *Marty*)!
+        """Signature Lineless 2.5D Clay/Plush `<path>` Sculptor!
 
         Layers in strict order:
         1. Base silhouette `d` filled with `fill_paint` (3D radial/linear gradient)
@@ -1881,7 +1881,7 @@ class CartoonCanvas:
             parts.append(f'<g clip-path="url(#{cid})">{"".join(clipped)}</g>')
         return f"<g{gid}>{''.join(parts)}</g>"
 
-    def rive_stage_backdrop(
+    def studio_stage_backdrop(
         self,
         top_color: str,
         bottom_color: str,
@@ -1893,7 +1893,7 @@ class CartoonCanvas:
         spotlight_rx: float = 220.0,
         spotlight_ry: float = 170.0,
     ) -> str:
-        """Full-bleed atmospheric Rive Marketplace stage with optional radial spotlight!"""
+        """Full-bleed atmospheric studio stage with optional radial spotlight!"""
         stops: List[Tuple[float, str]] = [(0.0, top_color)]
         if mid_color:
             stops.append((0.52, mid_color))
@@ -1913,7 +1913,7 @@ class CartoonCanvas:
             out.append(f'<path d="{sp_d}" fill="{sp_paint}"/>')
         return "".join(out)
 
-    def rive_contact_shadow(
+    def studio_contact_shadow(
         self,
         cx: float,
         cy: float,
@@ -1925,9 +1925,9 @@ class CartoonCanvas:
     ) -> str:
         """Soft feathered elliptical ground contact shadow + tighter core occlusion shadow!
 
-        Automatically switches to pure `<radialGradient>` soft alpha falloff when `profile='rive-editor'`.
+        Automatically switches to pure `<radialGradient>` soft alpha falloff when `profile='editor'`.
         """
-        if self.profile == "rive-editor":
+        if self.profile == "editor":
             sh_paint = self.add_radial_glow_gradient(
                 f"cshadow-{int(cx)}-{int(cy)}",
                 color,
@@ -1939,7 +1939,7 @@ class CartoonCanvas:
         bf = self.add_blur_filter(f"cshadow-{int(cx)}-{int(cy)}", std_dev=blur_std)
         outer = ellipse_path(cx, cy, rx, ry)
         core = ellipse_path(cx, cy, rx * 0.55, ry * 0.52)
-        flt_attr = f' filter="url(#{bf})"' if bf and bf != "__rive_feather__" else ""
+        flt_attr = f' filter="url(#{bf})"' if bf and bf != "__feather__" else ""
         return (
             f"<g{flt_attr}>"
             f'<path d="{outer}" fill="{color}" fill-opacity="{fmt(opacity)}"/>'
@@ -1947,7 +1947,7 @@ class CartoonCanvas:
             f"</g>"
         )
 
-    def rive_hand_25d(
+    def studio_hand_25d(
         self,
         key: str,
         wrist: Point,
@@ -1966,7 +1966,7 @@ class CartoonCanvas:
         """Sculpted Lineless 2.5D Hand / Glove / Mitten (`pose='fist'|'open'|'mitten'`) with verified 3D handedness!
 
         Replaces amateur 'ball hands' with distinct palm/knuckle silhouette, finger-valley AO creases,
-        overlapping sculpted 3D thumb casting an AO shadow, and optional Rive grazing rim-light.
+        overlapping sculpted 3D thumb casting an AO shadow, and optional grazing rim-light.
         """
         f_u = v_norm(aim_dir)
         ccw_screen = (f_u[1], -f_u[0])
@@ -2045,21 +2045,21 @@ class CartoonCanvas:
         rim_spec = ((1.8, 1.8), rim_color, 0.85, None) if rim_color else None
         ao_spec = ((-3.2, -3.6), shadow_hex, 0.38, ao_blur_id) if ao_blur_id else None
 
-        palm_svg = self.rive_clay_shape(
+        palm_svg = self.studio_clay_shape(
             palm_d,
             palm_grad,
             ao_shadow=ao_spec,
             rim_light=rim_spec,
             inner_details_svg=creases + thumb_cast,
         )
-        thumb_svg = self.rive_clay_shape(
+        thumb_svg = self.studio_clay_shape(
             thumb_d,
             thumb_grad,
             rim_light=(((1.5, 1.5), rim_color, 0.85, None) if rim_color else None),
         )
         return f'<g id="{self.scoped_id(f"hand-{key}")}">{palm_svg}{thumb_svg}</g>'
 
-    def rive_joystick_group(
+    def studio_joystick_group(
         self,
         name: str,
         depth: float,
@@ -2086,7 +2086,7 @@ class CartoonCanvas:
             st_attr = f' style="transform-origin: {px}px {py}px;"'
         return f'<g id="{gid}" data-depth="{fmt(depth)}"{fs_attr}{pv_attr}{st_attr}>{children_svg}</g>'
 
-    def rive_morph_path(
+    def studio_morph_path(
         self,
         name: str,
         states: Dict[str, str],
@@ -2132,11 +2132,11 @@ class CartoonCanvas:
     ) -> str:
         """Wrap an element in a zero-JS idle life loop (`kind='breathe'|'float'|'sway'|'blink'|'twinkle'`).
 
-        In `profile='rive-editor'`, emits a clean static `<g id='...' data-pivot='...'>` without CSS keyframes.
+        In `profile='editor'`, emits a clean static `<g id='...' data-pivot='...'>` without CSS keyframes.
         """
         gid = self.scoped_id(name)
         ax, ay = fmt(anchor[0]), fmt(anchor[1])
-        if self.profile == "rive-editor":
+        if self.profile == "editor":
             return f'<g id="{gid}" data-pivot="{ax},{ay}">{children_svg}</g>'
         self.enable_idle_life()
         cls = f"{self.prefix}-idle-{kind}"
@@ -2163,7 +2163,7 @@ class CartoonCanvas:
             f"@media (prefers-reduced-motion: reduce) {{ [class*='{p}-idle-'] {{ animation: none !important; }} }}"
         )
 
-    def rive_glossy_eye(
+    def studio_glossy_eye(
         self,
         key: str,
         cx: float,
@@ -2176,11 +2176,11 @@ class CartoonCanvas:
         sclera_visible: bool = True,
         socket_shadow: Optional[str] = None,
     ) -> str:
-        """Signature Rive *Owly* / *Sobo* 3D Glassy Inset Eye!
+        """Signature 3D Glassy Inset Eye!
 
-        - When `sclera_visible=True` (*Owly* style): soft recessed socket shadow -> 3D spherical white sclera ->
+        - When `sclera_visible=True`: soft recessed socket shadow -> 3D spherical white sclera ->
           deep glossy gradient iris/pupil -> lower bounce crescent -> crisp dual specular catchlights!
-        - When `sclera_visible=False` (*Sobo* / *StudioRun* style): pure 3D glassy dark bead eye with rich
+        - When `sclera_visible=False`: pure 3D glassy dark bead eye with rich
           lower amber/plum bounce gradient + dual crisp white catchlights + subtle rim socket!
         """
         parts = []
@@ -2571,7 +2571,7 @@ def cartoon_paw_or_hand(
 
 
 def pinless_capsule_path(p_a: Point, p_b: Point, r_a: float, r_b: float) -> str:
-    """Exact Rive / JcToon Pinless Bone-Rig Capsule `<path>` between joint `p_a` and joint `p_b`!
+    """Exact Pinless Bone-Rig Capsule `<path>` between joint `p_a` and joint `p_b`!
 
     Constructs the exact analytic outer tangents between circle `(p_a, r_a)` and circle `(p_b, r_b)`
     joined by circular arcs centered at `p_a` and `p_b` (0.00 deg G1 tangent continuity!).
@@ -2607,16 +2607,16 @@ def pinless_capsule_path(p_a: Point, p_b: Point, r_a: float, r_b: float) -> str:
     )
 
 
-def rive_rig_bone_group(
+def studio_rig_bone_group(
     bone_id: str,
     pivot: Point,
     children_svg: str,
     extra_style: str = "",
     bone_states: Optional[Dict[str, Dict[str, float]]] = None,
 ) -> str:
-    """Wrap a Rive-ready rig bone (limb, head, wing, ear) with explicit joint pivot metadata, CSS origin & optional state poses!
+    """Wrap a animation-ready rig bone (limb, head, wing, ear) with explicit joint pivot metadata, CSS origin & optional state poses!
 
-    `bone_states`: optional dict like `{"chill": {"rot": 0}, "stoked": {"rot": -24, "ty": -3}}` driven by `compile_rive_stage.py`.
+    `bone_states`: optional dict like `{"chill": {"rot": 0}, "stoked": {"rot": -24, "ty": -3}}` driven by `compile_stage.py`.
     """
     px, py = fmt(pivot[0]), fmt(pivot[1])
     st = f"transform-origin: {px}px {py}px; {extra_style}".strip()

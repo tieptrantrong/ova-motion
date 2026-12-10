@@ -75,7 +75,7 @@ Choose **one distinct style mode per artwork** — never mix incompatible visual
 
 ---
 
-## Mode 5: `draw-on` (Animation, Rive, Lottie & Whiteboard Stroke-Draw Ready)
+## Mode 5: `draw-on` (Animation, Ova Motion, Lottie & Whiteboard Stroke-Draw Ready)
 
 **The look in one sentence:** Clean, minimal-knot Cubic Bézier cartoon artwork structured as **named semantic actor groups** (`<g id="bot-head">`, `<g id="bot-arm-r">`) where every stroked contour carries `pathLength="1"` for effortless `stroke-dashoffset: 1 -> 0` self-drawing choreography.
 

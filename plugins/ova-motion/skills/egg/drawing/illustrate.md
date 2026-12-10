@@ -9,7 +9,7 @@ mirrors) and `drawing/direction` (the look before the build).
 
 | Style | When | Build it with | Numbers that make it |
 |---|---|---|---|
-| Clay plush (2.5D, lineless) | mascots, app characters, "Rive-like", "3D-ish" | `art.sphere` per body mass, `art.eye`, `art.shadow`; no outlines | 4-stop gradient from one light; a warm bounce colour on the shadow side; eyes 5 layers; a contact shadow at 20% |
+| Clay plush (2.5D, lineless) | mascots, app characters, "3D-ish" | `art.sphere` per body mass, `art.eye`, `art.shadow`; no outlines | 4-stop gradient from one light; a warm bounce colour on the shadow side; eyes 5 layers; a contact shadow at 20% |
 | Rim-lit rig | characters that will be animated, dark stages | `art.capsule` limbs in named groups with pivots at the joints, `art.rim` on each mass | one cool rim on one side, one warm on the other; back limbs 15–20% darker than front ones |
 | World scene | hero banners, game backgrounds | 4–5 depth groups (Far, Mid, Near, Front, Light), wide gradients, a few simple actors | far layers low contrast and cooler; contrast and detail grow toward the front; light rays at 10–20% opacity |
 | Outlined cartoon | editorial, explainers, product scenes | SVG with one warm dark ink colour in 2–3 stroke weights | outer outline thickest, inner details thinnest; flat fills plus one cel shade |

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Example 05 (Rive Mode R1: `rive-clay-plush`) — Sobo-Inspired 2.5D Forest Sprout Spirit.
+"""Example 05 (Studio Mode R1: `clay-plush`) — 2.5D Forest Sprout Spirit.
 
-Inspired by top Featured Rive Marketplace character craft (`Sobo` aesthetic):
+Highlights:
 - ZERO black outlines — 100% lineless 2.5D sculpted clay/plush `<path>` forms!
 - 4-stop off-center spherical clay gradients (`add_clay_sphere_gradient`) with warm coral-peach bounce light
 - Clipped blurred subsurface scattering (`subsurface_svg`) on cheeks, belly, hands, and feet
@@ -21,38 +21,38 @@ import cartoon_path_kit as K
 
 
 def build_forest_spirit() -> str:
-    pal = K.PALETTES["rive-sobo-forest"]
-    cv = K.CartoonCanvas(prefix="sobo", width=480, height=360, title="Forest Sprout Spirit — Rive 2.5D Clay Plush")
+    pal = K.PALETTES["forest-spirit"]
+    cv = K.CartoonCanvas(prefix="sprout", width=480, height=360, title="Forest Sprout Spirit — Studio 2.5D Clay Plush")
 
     # Shared unclipped userSpaceOnUse blur filters
     blur_sub = cv.add_blur_filter("blur-sub", std_dev=11.0)
     blur_ao = cv.add_blur_filter("blur-ao", std_dev=5.5)
     blur_soft = cv.add_blur_filter("blur-soft", std_dev=2.2)
 
-    # Subtle Rive-style idle breathing, leaf sway & firefly pulse (static base frame = 100% visible!)
-    rive_idle_css = """
+    # Subtle studio-style idle breathing, leaf sway & firefly pulse (static base frame = 100% visible!)
+    studio_idle_css = """
       @media (prefers-reduced-motion: no-preference) {
-        #sobo-rig-root {
+        #sprout-rig-root {
           transform-origin: 224px 294px;
-          animation: soboBreathe 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+          animation: sproutBreathe 3.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
-        #sobo-crown-leaves {
+        #sprout-crown-leaves {
           transform-origin: 222px 124px;
-          animation: soboLeafSway 3.4s cubic-bezier(0.45, 0, 0.55, 1) -0.6s infinite;
+          animation: sproutLeafSway 3.4s cubic-bezier(0.45, 0, 0.55, 1) -0.6s infinite;
         }
-        #sobo-fireflies {
-          animation: soboGlowPulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        #sprout-fireflies {
+          animation: sproutGlowPulse 2.4s cubic-bezier(0.45, 0, 0.55, 1) infinite;
         }
       }
-      @keyframes soboBreathe {
+      @keyframes sproutBreathe {
         0%, 100% { transform: translateY(0px) scale(1, 1); }
         50% { transform: translateY(-3px) scale(1.012, 0.988); }
       }
-      @keyframes soboLeafSway {
+      @keyframes sproutLeafSway {
         0%, 100% { transform: rotate(0deg); }
         50% { transform: rotate(3.2deg); }
       }
-      @keyframes soboGlowPulse {
+      @keyframes sproutGlowPulse {
         0%, 100% { opacity: 0.88; }
         50% { opacity: 1; }
       }
@@ -60,7 +60,7 @@ def build_forest_spirit() -> str:
 
     # 1. Atmospheric Olive-to-Amber Sunlit Forest Stage + Warm Staff Glow Halo
     cv.add(
-        cv.rive_stage_backdrop(
+        cv.studio_stage_backdrop(
             top_color=pal["bg_top"],
             mid_color=pal["bg_mid"],
             bottom_color=pal["bg_bot"],
@@ -74,8 +74,8 @@ def build_forest_spirit() -> str:
     )
 
     # 2. Grounded 2-Tier Feathered Contact Shadows under Feet & Staff Base
-    cv.add(cv.rive_contact_shadow(222, 297, rx=58, ry=11, color="#17291e", opacity=0.52, blur_std=7.5))
-    cv.add(cv.rive_contact_shadow(286, 304, rx=18, ry=5.5, color="#17291e", opacity=0.48, blur_std=4.5))
+    cv.add(cv.studio_contact_shadow(222, 297, rx=58, ry=11, color="#17291e", opacity=0.52, blur_std=7.5))
+    cv.add(cv.studio_contact_shadow(286, 304, rx=18, ry=5.5, color="#17291e", opacity=0.48, blur_std=4.5))
 
     # Gradients for plush body, limbs, leaves & wooden staff
     # Note: Key warm firefly/sun light comes from UPPER-RIGHT (~0.64, 0.28)!
@@ -136,16 +136,16 @@ def build_forest_spirit() -> str:
         [(0.0, "#638258"), (0.55, "#9bb37b"), (1.0, "#d9cf96")],
         angle_deg=90.0,
     )
-    rig_parts.append(cv.rive_clay_shape(foot_l_d, foot_grad, ao_shadow=((4.0, -3.0), "#243b2c", 0.35, blur_soft)))
-    rig_parts.append(cv.rive_clay_shape(foot_r_d, foot_grad, ao_shadow=((4.0, -3.0), "#243b2c", 0.28, blur_soft)))
+    rig_parts.append(cv.studio_clay_shape(foot_l_d, foot_grad, ao_shadow=((4.0, -3.0), "#243b2c", 0.35, blur_soft)))
+    rig_parts.append(cv.studio_clay_shape(foot_r_d, foot_grad, ao_shadow=((4.0, -3.0), "#243b2c", 0.28, blur_soft)))
 
     # Screen-left stubby arm (hanging gently out with rosy-peach subsurface hand!)
     arm_l_d = K.pinless_capsule_path((172, 224), (156, 256), r_a=11.5, r_b=9.8)
     rig_parts.append(
-        K.rive_rig_bone_group(
-            "sobo-arm-l",
+        K.studio_rig_bone_group(
+            "sprout-arm-l",
             pivot=(172, 224),
-            children_svg=cv.rive_clay_shape(
+            children_svg=cv.studio_clay_shape(
                 arm_l_d,
                 limb_near_grad,
                 rim_light=((-1.8, 1.8), "#f7d4b2", 0.55, None),
@@ -155,7 +155,7 @@ def build_forest_spirit() -> str:
 
     # Screen-right arm reaching out to hold the wooden staff (sage shoulder -> warm coral paw!)
     arm_r_d = K.pinless_capsule_path((268, 226), (291, 238), r_a=11.5, r_b=9.5)
-    rig_parts.append(cv.rive_clay_shape(arm_r_d, limb_near_grad))
+    rig_parts.append(cv.studio_clay_shape(arm_r_d, limb_near_grad))
 
     # 4. Main Pear-Squash Plush Sprout Body (Zero Outlines — Sculpted via Subsurface + Inner AO + Rim Glow!)
     body_d = K.smooth_closed_path(
@@ -174,7 +174,7 @@ def build_forest_spirit() -> str:
         tension=0.92,
     )
 
-    # Signature Sobo Subsurface Scattering: blurred warm coral-peach blush & belly warmth!
+    # Signature Subsurface Scattering: blurred warm coral-peach blush & belly warmth!
     subsurface_blobs = (
         f'<g filter="url(#{blur_sub})">'
         f'<path d="{K.ellipse_path(184, 206, 22, 16)}" fill="{pal["subsurface_peach"]}" fill-opacity="0.62"/>'
@@ -191,14 +191,14 @@ def build_forest_spirit() -> str:
     )
 
     rig_parts.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             body_d,
             fill_paint=body_grad,
             subsurface_svg=subsurface_blobs,
             ao_shadow=((8.0, -7.0), "#21382b", 0.34, blur_ao),
             inner_details_svg=crown_cast_ao,
             rim_light=((-2.4, 2.2), "#eef7b8", 0.62, blur_soft),
-            el_id="sobo-body",
+            el_id="sprout-body",
         )
     )
 
@@ -206,8 +206,8 @@ def build_forest_spirit() -> str:
     # Left & right tiny sprout ear-buds on temples
     ear_l_d = K.smooth_closed_path([(174, 152), (153, 138), (150, 124), (167, 130), (178, 144)], tension=0.82)
     ear_r_d = K.smooth_closed_path([(268, 150), (288, 134), (294, 144), (280, 154)], tension=0.82)
-    rig_parts.append(cv.rive_clay_shape(ear_l_d, leaf_l_grad, rim_light=((-1.2, 1.2), "#fff2c2", 0.55, None)))
-    rig_parts.append(cv.rive_clay_shape(ear_r_d, leaf_r_grad, rim_light=((-1.2, 1.2), "#fff2c2", 0.65, None)))
+    rig_parts.append(cv.studio_clay_shape(ear_l_d, leaf_l_grad, rim_light=((-1.2, 1.2), "#fff2c2", 0.55, None)))
+    rig_parts.append(cv.studio_clay_shape(ear_r_d, leaf_r_grad, rim_light=((-1.2, 1.2), "#fff2c2", 0.65, None)))
 
     # Crown Sprout Group (stem + drooping left leaf + perky right leaf)
     stem_d = K.tapered_limb_path([(222, 130), (222, 114)], [7.0, 5.0])
@@ -223,13 +223,13 @@ def build_forest_spirit() -> str:
     vein_r = K.tapered_sliver([(225, 115), (239, 104), (253, 96)], max_width=1.3, fill="#f6f2c4")
     crown_svg = (
         f'<path d="{stem_d}" fill="#658c5a"/>'
-        + cv.rive_clay_shape(leaf_main_l, leaf_l_grad, inner_details_svg=vein_l, rim_light=((-1.4, 1.4), "#fff5c0", 0.6, None))
-        + cv.rive_clay_shape(leaf_main_r, leaf_r_grad, inner_details_svg=vein_r, rim_light=((-1.5, 1.5), "#fff8cc", 0.72, None))
+        + cv.studio_clay_shape(leaf_main_l, leaf_l_grad, inner_details_svg=vein_l, rim_light=((-1.4, 1.4), "#fff5c0", 0.6, None))
+        + cv.studio_clay_shape(leaf_main_r, leaf_r_grad, inner_details_svg=vein_r, rim_light=((-1.5, 1.5), "#fff8cc", 0.72, None))
     )
-    rig_parts.append(f'<g id="sobo-crown-leaves">{crown_svg}</g>')
+    rig_parts.append(f'<g id="sprout-crown-leaves">{crown_svg}</g>')
 
     # 6. Deep 3D Inset Espresso-Amber Glassy Eyes & Gentle Smile!
-    # Look at Sobo: clean white crescent sclera ring around warm chestnut-espresso glossy pupils!
+    # Clean white crescent sclera ring around warm chestnut-espresso glossy pupils!
     for key, ex, ey, rx, ry in (("l", 200.0, 189.0, 12.2, 13.0), ("r", 245.0, 188.0, 12.6, 13.4)):
         # Soft recessed olive socket
         rig_parts.append(f'<path d="{K.ellipse_path(ex, ey + 1.2, rx + 2.4, ry + 2.2)}" fill="#466345" fill-opacity="0.38"/>')
@@ -237,8 +237,8 @@ def build_forest_spirit() -> str:
         rig_parts.append(f'<path d="{K.ellipse_path(ex, ey, rx, ry)}" fill="#ffffff"/>')
         # Large warm amber-espresso 3D iris shifted slightly toward the glowing staff!
         rig_parts.append(
-            cv.rive_glossy_eye(
-                key=f"sobo-{key}",
+            cv.studio_glossy_eye(
+                key=f"sprout-{key}",
                 cx=ex + 1.5,
                 cy=ey + 0.4,
                 rx=rx * 0.77,
@@ -261,15 +261,15 @@ def build_forest_spirit() -> str:
     twig_left_d = K.tapered_limb_path([(302, 206), (297, 176), (300, 154)], [5.2, 3.8, 2.6])
     twig_low_d = K.tapered_limb_path([(299, 224), (315, 208), (325, 196)], [4.6, 3.4, 2.2])
     staff_svg = (
-        cv.rive_clay_shape(staff_main_d, wood_grad, rim_light=((-1.5, 1.0), "#ffdca8", 0.55, None))
-        + cv.rive_clay_shape(twig_left_d, wood_grad, rim_light=((-1.2, 1.0), "#ffdca8", 0.55, None))
-        + cv.rive_clay_shape(twig_low_d, wood_grad, rim_light=((-1.2, 1.0), "#ffdca8", 0.55, None))
+        cv.studio_clay_shape(staff_main_d, wood_grad, rim_light=((-1.5, 1.0), "#ffdca8", 0.55, None))
+        + cv.studio_clay_shape(twig_left_d, wood_grad, rim_light=((-1.2, 1.0), "#ffdca8", 0.55, None))
+        + cv.studio_clay_shape(twig_low_d, wood_grad, rim_light=((-1.2, 1.0), "#ffdca8", 0.55, None))
     )
-    rig_parts.append(f'<g id="sobo-staff">{staff_svg}</g>')
+    rig_parts.append(f'<g id="sprout-staff">{staff_svg}</g>')
 
     # Chubby gripping paw overlapping front of the wooden staff!
     paw_r_d = K.ellipse_path(294, 240, 9.5, 8.0, rot_deg=12)
-    rig_parts.append(cv.rive_clay_shape(paw_r_d, limb_far_grad, rim_light=((-1.4, 1.2), "#ffd5be", 0.65, None)))
+    rig_parts.append(cv.studio_clay_shape(paw_r_d, limb_far_grad, rim_light=((-1.4, 1.2), "#ffd5be", 0.65, None)))
 
     # 6 Additive Glowing Firefly / Spore Orbs around the magic staff twigs!
     fireflies = []
@@ -283,10 +283,10 @@ def build_forest_spirit() -> str:
     )):
         fireflies.append(f'<path d="{K.ellipse_path(fx, fy, hr, hr)}" fill="{firefly_halo}"/>')
         fireflies.append(f'<path d="{K.ellipse_path(fx, fy, cr, cr)}" fill="{pal["firefly_core"]}"/>')
-    rig_parts.append(f'<g id="sobo-fireflies">{"".join(fireflies)}</g>')
+    rig_parts.append(f'<g id="sprout-fireflies">{"".join(fireflies)}</g>')
 
     cv.add_group("rig-root", rig_parts)
-    return cv.to_svg(style_css=rive_idle_css)
+    return cv.to_svg(style_css=studio_idle_css)
 
 
 def main() -> None:

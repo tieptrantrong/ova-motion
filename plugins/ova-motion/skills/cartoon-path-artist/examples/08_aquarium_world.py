@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Example 08 (Rive Mode R3: `rive-world-scene`) — Interactive Aquarium 5-Plane Rive World.
+"""Example 08 (Studio Mode R3: `world-scene`) — 5-Plane Aquarium World.
 
-Inspired by `Interactive Aquarium` (`nickyinprogress`) & `StudioRun` on Rive Marketplace:
+Highlights:
 - 5 atmospheric parallax depth planes:
   Plane 0: Deep cobalt-to-abyssal ocean gradient stage
   Plane 1: Diagonal volumetric sun god-rays (`linearGradient` + unclipped Gaussian blur)
@@ -33,7 +33,7 @@ def build_puffer_fish(
     blur_sub: str,
     blur_ao: str,
 ) -> str:
-    """Build an expressive Rive Marketplace 2.5D geometric pufferfish with pivot pectoral fins!"""
+    """Build an expressive studio 2.5D geometric pufferfish with pivot pectoral fins!"""
     parts = []
     # Top dorsal spike fin & bottom belly fin
     dorsal_d = K.smooth_closed_path(
@@ -56,8 +56,8 @@ def build_puffer_fish(
         [(cx + r * 0.90, cy + r * 0.05), (cx + r * 1.34, cy - r * 0.16), (cx + r * 1.28, cy + r * 0.24), (cx + r * 0.88, cy + r * 0.26)],
         tension=0.80,
     )
-    parts.append(K.rive_rig_bone_group(f"aq-{fid}-fin-l", (cx - r * 0.90, cy + r * 0.14), f'<path d="{fin_l_d}" fill="{fin_grad}"/>'))
-    parts.append(K.rive_rig_bone_group(f"aq-{fid}-fin-r", (cx + r * 0.90, cy + r * 0.14), f'<path d="{fin_r_d}" fill="{fin_grad}"/>'))
+    parts.append(K.studio_rig_bone_group(f"aq-{fid}-fin-l", (cx - r * 0.90, cy + r * 0.14), f'<path d="{fin_l_d}" fill="{fin_grad}"/>'))
+    parts.append(K.studio_rig_bone_group(f"aq-{fid}-fin-r", (cx + r * 0.90, cy + r * 0.14), f'<path d="{fin_r_d}" fill="{fin_grad}"/>'))
 
     # Spherical 2.5D Clay Puffer Body + Cream Lower Belly + Blurred Coral Blush!
     body_d = K.ellipse_path(cx, cy, r, r * 0.96)
@@ -69,7 +69,7 @@ def build_puffer_fish(
         f"</g>"
     )
     parts.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             body_d,
             fill_paint=body_grad,
             subsurface_svg=sub_blush,
@@ -79,11 +79,11 @@ def build_puffer_fish(
         )
     )
 
-    # Big Comical Rive Glassy Eyes + Cute Pink Plump Lips!
+    # Big Comical Glassy Eyes + Cute Pink Plump Lips!
     er = r * 0.29
     for side, ex in (("l", cx - r * 0.40), ("r", cx + r * 0.40)):
         parts.append(
-            cv.rive_glossy_eye(
+            cv.studio_glossy_eye(
                 key=f"{fid}-{side}",
                 cx=ex,
                 cy=cy - r * 0.06,
@@ -107,8 +107,8 @@ def build_puffer_fish(
 
 
 def build_aquarium_world() -> str:
-    pal = K.PALETTES["rive-aquarium-world"]
-    cv = K.CartoonCanvas(prefix="aq", width=480, height=360, title="Interactive Aquarium — Rive 5-Plane Atmospheric World")
+    pal = K.PALETTES["aquarium-world"]
+    cv = K.CartoonCanvas(prefix="aq", width=480, height=360, title="Aquarium — 5-Plane Atmospheric World")
 
     blur_ray = cv.add_blur_filter("ray", std_dev=10.0)
     blur_sub = cv.add_blur_filter("sub", std_dev=6.0)
@@ -116,7 +116,7 @@ def build_aquarium_world() -> str:
 
     # Plane 0: Deep Ocean Vertical Backdrop + Top Water Surface Shimmer Strip
     cv.add(
-        cv.rive_stage_backdrop(
+        cv.studio_stage_backdrop(
             top_color=pal["water_top"],
             mid_color=pal["water_mid"],
             bottom_color=pal["water_deep"],
@@ -160,8 +160,8 @@ def build_aquarium_world() -> str:
     cv.add(f'<path id="aq-seabed" d="{sand_d}" fill="{sand_grad}"/>')
 
     # Soft caustic ground shadows cast by swimming fish onto the sand
-    cv.add(cv.rive_contact_shadow(135, 326, rx=34, ry=6.5, color="#5c3d24", opacity=0.38, blur_std=5.0))
-    cv.add(cv.rive_contact_shadow(252, 332, rx=44, ry=7.5, color="#5c3d24", opacity=0.42, blur_std=5.5))
+    cv.add(cv.studio_contact_shadow(135, 326, rx=34, ry=6.5, color="#5c3d24", opacity=0.38, blur_std=5.0))
+    cv.add(cv.studio_contact_shadow(252, 332, rx=44, ry=7.5, color="#5c3d24", opacity=0.42, blur_std=5.5))
 
     # Branching Coral & Swaying Teal Kelp Ribbons
     kelp_grad = cv.add_linear_gradient("kelp", [(0.0, "#4fd1c5"), (1.0, "#185a52")], angle_deg=90.0)
@@ -170,7 +170,7 @@ def build_aquarium_world() -> str:
             [(kx, 324), (kx + lean, 324 - kh * 0.45), (kx - lean * 0.7, 324 - kh * 0.8), (kx + lean * 0.4, 324 - kh)],
             [13.0, 11.0, 8.0, 3.5],
         )
-        cv.add(cv.rive_clay_shape(kd, kelp_grad, rim_light=((1.4, 1.0), "#a7f3d0", 0.55, None)))
+        cv.add(cv.studio_clay_shape(kd, kelp_grad, rim_light=((1.4, 1.0), "#a7f3d0", 0.55, None)))
 
     coral_grad = cv.add_linear_gradient("coral", [(0.0, "#ff8fa3"), (1.0, "#9e3150")], angle_deg=90.0)
     for cd in (
@@ -180,7 +180,7 @@ def build_aquarium_world() -> str:
         K.tapered_limb_path([(342, 316), (346, 286), (356, 266)], [9.5, 8.0, 6.5]),
         K.tapered_limb_path([(345, 294), (328, 278), (324, 265)], [7.2, 6.2, 5.2]),
     ):
-        cv.add(cv.rive_clay_shape(cd, coral_grad, rim_light=((1.4, 1.2), "#ffd1dc", 0.6, None)))
+        cv.add(cv.studio_clay_shape(cd, coral_grad, rim_light=((1.4, 1.2), "#ffd1dc", 0.6, None)))
 
     # Plane 3b: Hero 2.5D Pufferfish Cast + Bioluminescent Jellyfish!
     fish_grad = cv.add_clay_sphere_gradient(
@@ -212,7 +212,7 @@ def build_aquarium_world() -> str:
         [(354, 140), (356, 114), (382, 102), (408, 114), (410, 140), (396, 145), (382, 141), (368, 145)],
         tension=0.84,
     )
-    cv.add(cv.rive_clay_shape(jelly_dome_d, jelly_grad, rim_light=((2.0, 1.8), "#ffffff", 0.82, None), el_id="aq-jelly"))
+    cv.add(cv.studio_clay_shape(jelly_dome_d, jelly_grad, rim_light=((2.0, 1.8), "#ffffff", 0.82, None), el_id="aq-jelly"))
 
     # Plane 4: Glossy Rising Underwater Glass Bubbles & Foreground Stones
     bubbles = []
@@ -223,8 +223,8 @@ def build_aquarium_world() -> str:
 
     # Foreground pebbles anchoring corners
     rock_grad = cv.add_linear_gradient("rock", [(0.0, "#64748b"), (1.0, "#1e293b")], angle_deg=110.0)
-    cv.add(cv.rive_clay_shape(K.ellipse_path(58, 338, 28, 14), rock_grad, rim_light=((1.6, 1.4), "#93c5fd", 0.45, None)))
-    cv.add(cv.rive_clay_shape(K.ellipse_path(418, 336, 34, 16), rock_grad, rim_light=((1.6, 1.4), "#93c5fd", 0.45, None)))
+    cv.add(cv.studio_clay_shape(K.ellipse_path(58, 338, 28, 14), rock_grad, rim_light=((1.6, 1.4), "#93c5fd", 0.45, None)))
+    cv.add(cv.studio_clay_shape(K.ellipse_path(418, 336, 34, 16), rock_grad, rim_light=((1.6, 1.4), "#93c5fd", 0.45, None)))
 
     return cv.to_svg()
 

@@ -745,7 +745,7 @@ def main() -> None:
     ap.add_argument("--cols", type=int, default=2, help="Columns for --sheet (default: 2)")
     ap.add_argument("--qa-panel", "--qa4", dest="qa_panel", action="store_true",
                     help="Render the Auto 4-Panel QA board (composition, values, silhouette, auto zoom + scorecard)")
-    ap.add_argument("--mode", choices=["cartoon", "draw-on", "rive"], default="cartoon", help="Audit profile for --qa-panel")
+    ap.add_argument("--mode", choices=["cartoon", "draw-on", "studio"], default="cartoon", help="Audit profile for --qa-panel")
     ap.add_argument("--json", action="store_true", help="With --qa-panel: print the full metric report as JSON")
     ap.add_argument("--strict", action="store_true", help="With --qa-panel: exit 1 when the verdict is FAIL")
     args = ap.parse_args()

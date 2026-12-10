@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Compile one or more Rive-ready SVG artworks into an interactive 60fps Spring + Joystick + Morph HTML Stage.
+"""Compile one or more animation-ready SVG artworks into an interactive 60fps Spring + Joystick + Morph HTML Stage.
 
 Features:
 - 2D Faux-3D Joystick Pointer Tracking (`[data-depth]`, `[data-foreshorten]`) with damped harmonic spring smoothing.
@@ -26,7 +26,7 @@ def _clean_label(svg_path: Path, raw_svg: str) -> str:
     if m:
         t = m.group(1).strip()
         return t.split("—")[0].strip() if "—" in t else t
-    stem = re.sub(r"^\d+_(?:rive_)?", "", svg_path.stem)
+    stem = re.sub(r"^\d+_(?:studio_)?", "", svg_path.stem)
     return stem.replace("_", " ").title()
 
 
@@ -38,7 +38,7 @@ def _prepare_svg_markup(raw_svg: str, idx: int) -> str:
         lambda m: (
             "<svg"
             + re.sub(r'\s(?:width|height)="[^"]*"', "", m.group(1))
-            + f' data-card-index="{idx}" class="rive-svg-root w-full h-auto block select-none"'
+            + f' data-card-index="{idx}" class="ova-svg-root w-full h-auto block select-none"'
             + ">"
         ),
         txt,
@@ -72,7 +72,7 @@ RUNTIME_JS = r"""
   class CardController {
     constructor(panelEl) {
       this.panelEl = panelEl;
-      this.svg = panelEl.querySelector("svg.rive-svg-root");
+      this.svg = panelEl.querySelector("svg.ova-svg-root");
       const vb = (this.svg.getAttribute("viewBox") || "0 0 480 360").trim().split(/[\s,]+/).map(Number);
       this.vbW = vb[2] || 480;
       this.vbH = vb[3] || 360;
@@ -193,7 +193,7 @@ RUNTIME_JS = r"""
         }
       });
 
-      // Also highlight embedded SVG state pills if present (e.g. Owly / Kibo badge pills)
+      // Also highlight embedded SVG state pills if present
       this.svg.querySelectorAll("[data-state-pill]").forEach((pill) => {
         const pState = pill.getAttribute("data-state-pill");
         pill.setAttribute("opacity", pState === name ? "1" : "0.52");
@@ -208,7 +208,7 @@ RUNTIME_JS = r"""
     buildOverlayHUD() {
       const ns = "http://www.w3.org/2000/svg";
       const rigG = document.createElementNS(ns, "g");
-      rigG.setAttribute("class", "rive-hud-rig");
+      rigG.setAttribute("class", "ova-hud-rig");
       rigG.style.display = "none";
       rigG.style.pointerEvents = "none";
 
@@ -240,7 +240,7 @@ RUNTIME_JS = r"""
       this.rigOverlay = rigG;
 
       const depthG = document.createElementNS(ns, "g");
-      depthG.setAttribute("class", "rive-hud-depth");
+      depthG.setAttribute("class", "ova-hud-depth");
       depthG.style.display = "none";
       depthG.style.pointerEvents = "none";
       this.depthLayers.forEach(({ el, depth }) => {
@@ -275,7 +275,7 @@ RUNTIME_JS = r"""
     setHudMode(showRig, showDepth, showWire) {
       if (this.rigOverlay) this.rigOverlay.style.display = showRig ? "block" : "none";
       if (this.depthOverlay) this.depthOverlay.style.display = showDepth ? "block" : "none";
-      this.svg.classList.toggle("rive-wireframe", showWire);
+      this.svg.classList.toggle("ova-wireframe", showWire);
     }
 
     step(dt) {
@@ -346,7 +346,7 @@ RUNTIME_JS = r"""
     }
   }
 
-  const panels = Array.from(document.querySelectorAll(".rive-stage-panel"));
+  const panels = Array.from(document.querySelectorAll(".ova-stage-panel"));
   if (!panels.length) return;
   const controllers = panels.map((p) => new CardController(p));
   let activeIdx = 0;
@@ -354,8 +354,8 @@ RUNTIME_JS = r"""
   let showDepth = false;
   let showWire = false;
 
-  const stateBar = document.getElementById("rive-state-pills");
-  const joyDot = document.getElementById("rive-joy-dot");
+  const stateBar = document.getElementById("ova-state-pills");
+  const joyDot = document.getElementById("ova-joy-dot");
   const tabBtns = Array.from(document.querySelectorAll("[data-tab-btn]"));
 
   function renderStateButtons() {
@@ -364,7 +364,7 @@ RUNTIME_JS = r"""
     stateBar.innerHTML = "";
     if (!ctrl.states.length) {
       const span = document.createElement("span");
-      span.className = "rive-muted-pill";
+      span.className = "ova-muted-pill";
       span.textContent = "2.5D Joystick + Idle Loop";
       stateBar.appendChild(span);
       return;
@@ -372,7 +372,7 @@ RUNTIME_JS = r"""
     ctrl.states.forEach((st, idx) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "rive-pill-btn" + (ctrl.activeState === st ? " is-active" : "");
+      btn.className = "ova-pill-btn" + (ctrl.activeState === st ? " is-active" : "");
       btn.textContent = `${idx + 1}. ${st.toUpperCase()}`;
       btn.addEventListener("click", () => {
         ctrl.setState(st, false);
@@ -410,7 +410,7 @@ RUNTIME_JS = r"""
     });
   });
 
-  const stageViewport = document.getElementById("rive-stage-viewport");
+  const stageViewport = document.getElementById("ova-stage-viewport");
   if (stageViewport) {
     stageViewport.addEventListener("pointermove", (e) => {
       const rect = stageViewport.getBoundingClientRect();
@@ -481,15 +481,15 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
         for idx, c in enumerate(cards):
             active_cls = " is-active" if idx == 0 else ""
             btns.append(
-                f'<button type="button" data-tab-btn="{idx}" class="rive-tab-btn{active_cls}">'
+                f'<button type="button" data-tab-btn="{idx}" class="ova-tab-btn{active_cls}">'
                 f'{escape(c["label"])}</button>'
             )
-        tabs_html = f'<div class="rive-tabs-row">{"".join(btns)}</div>'
+        tabs_html = f'<div class="ova-tabs-row">{"".join(btns)}</div>'
 
     panels_html = []
     for idx, c in enumerate(cards):
         disp = "block" if idx == 0 else "none"
-        panels_html.append(f'<div class="rive-stage-panel" style="display:{disp};">{c["svg"]}</div>')
+        panels_html.append(f'<div class="ova-stage-panel" style="display:{disp};">{c["svg"]}</div>')
 
     if antigravity_embed:
         return f"""<!DOCTYPE html>
@@ -499,17 +499,17 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
   <title>{escape(title)}</title>
   <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
   <style>
-    .rive-wireframe path {{
+    .ova-wireframe path {{
       stroke: #22d3ee !important;
       stroke-width: 0.9px !important;
       fill-opacity: 0.22 !important;
     }}
-    .rive-tabs-row {{
+    .ova-tabs-row {{
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
     }}
-    .rive-tab-btn, .rive-pill-btn, .rive-hud-btn {{
+    .ova-tab-btn, .ova-pill-btn, .ova-hud-btn {{
       font-size: 12px;
       line-height: 1.2;
       padding: 6px 10px;
@@ -521,12 +521,12 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
       transition: all 0.15s ease;
       font-weight: 500;
     }}
-    .rive-tab-btn.is-active, .rive-pill-btn.is-active, .rive-hud-btn.is-active {{
+    .ova-tab-btn.is-active, .ova-pill-btn.is-active, .ova-hud-btn.is-active {{
       background: var(--primary);
       color: var(--primary-foreground);
       border-color: var(--primary);
     }}
-    .rive-muted-pill {{
+    .ova-muted-pill {{
       font-size: 12px;
       color: var(--muted-foreground);
       padding: 4px 8px;
@@ -540,17 +540,17 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-[var(--card-border)]">
       {tabs_html}
       <div class="flex flex-wrap items-center gap-1.5">
-        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Rig joints</button>
-        <button id="btn-toggle-depth" type="button" class="rive-hud-btn">◈ Depth 2.5D</button>
-        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Path frames</button>
+        <button id="btn-toggle-rig" type="button" class="ova-hud-btn">◎ Rig joints</button>
+        <button id="btn-toggle-depth" type="button" class="ova-hud-btn">◈ Depth 2.5D</button>
+        <button id="btn-toggle-wire" type="button" class="ova-hud-btn">∿ Path frames</button>
       </div>
     </div>
 
-    <div id="rive-stage-viewport" class="relative w-full max-w-[680px] mx-auto rounded-xl overflow-hidden border border-[var(--card-border)] bg-[var(--card)] shadow-sm">
+    <div id="ova-stage-viewport" class="relative w-full max-w-[680px] mx-auto rounded-xl overflow-hidden border border-[var(--card-border)] bg-[var(--card)] shadow-sm">
       {"".join(panels_html)}
       <div class="absolute bottom-2.5 right-2.5 flex items-center gap-2 px-2.5 py-1.5 rounded-lg bg-[var(--card)]/85 backdrop-blur-sm border border-[var(--card-border)] pointer-events-none text-xs text-[var(--muted-foreground)]">
         <span class="relative inline-flex items-center justify-center w-6 h-6 rounded-full border border-[var(--card-border)]">
-          <span id="rive-joy-dot" class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
+          <span id="ova-joy-dot" class="w-2 h-2 rounded-full bg-[var(--primary)]"></span>
         </span>
         <span>2D Joystick</span>
       </div>
@@ -559,7 +559,7 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     <div class="flex flex-wrap items-center justify-between gap-2 pt-0.5 text-xs">
       <div class="flex flex-wrap items-center gap-1.5">
         <span class="text-[var(--muted-foreground)] font-medium">State Machine:</span>
-        <div id="rive-state-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        <div id="ova-state-pills" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
       <span class="text-[var(--muted-foreground)]">Move the pointer to turn the 2.5D head · Keys 1–4 change state</span>
     </div>
@@ -586,8 +586,8 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     }}
     .wrap {{ max-width: 760px; margin: 0 auto; display: grid; gap: 12px; }}
     .bar {{ display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }}
-    .rive-tabs-row, .pills {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
-    .rive-tab-btn, .rive-pill-btn, .rive-hud-btn {{
+    .ova-tabs-row, .pills {{ display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }}
+    .ova-tab-btn, .ova-pill-btn, .ova-hud-btn {{
       font-size: 12px;
       padding: 7px 11px;
       border-radius: 8px;
@@ -597,12 +597,12 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
       cursor: pointer;
       font-weight: 600;
     }}
-    .rive-tab-btn.is-active, .rive-pill-btn.is-active, .rive-hud-btn.is-active {{
+    .ova-tab-btn.is-active, .ova-pill-btn.is-active, .ova-hud-btn.is-active {{
       background: #6366f1;
       border-color: #818cf8;
       color: #ffffff;
     }}
-    .rive-muted-pill {{
+    .ova-muted-pill {{
       font-size: 12px;
       color: #94a3b8;
       padding: 5px 9px;
@@ -616,8 +616,8 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
       border: 1px solid #262b44;
       background: #131626;
     }}
-    .rive-svg-root {{ width: 100%; height: auto; display: block; user-select: none; }}
-    .rive-wireframe path {{
+    .ova-svg-root {{ width: 100%; height: auto; display: block; user-select: none; }}
+    .ova-wireframe path {{
       stroke: #22d3ee !important;
       stroke-width: 0.9px !important;
       fill-opacity: 0.22 !important;
@@ -654,22 +654,22 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
     <div class="bar">
       {tabs_html}
       <div class="pills">
-        <button id="btn-toggle-rig" type="button" class="rive-hud-btn">◎ Rig joints</button>
-        <button id="btn-toggle-depth" type="button" class="rive-hud-btn">◈ Depth 2.5D</button>
-        <button id="btn-toggle-wire" type="button" class="rive-hud-btn">∿ Path frames</button>
+        <button id="btn-toggle-rig" type="button" class="ova-hud-btn">◎ Rig joints</button>
+        <button id="btn-toggle-depth" type="button" class="ova-hud-btn">◈ Depth 2.5D</button>
+        <button id="btn-toggle-wire" type="button" class="ova-hud-btn">∿ Path frames</button>
       </div>
     </div>
-    <div id="rive-stage-viewport" class="viewport">
+    <div id="ova-stage-viewport" class="viewport">
       {"".join(panels_html)}
       <div class="joy-badge">
-        <span class="joy-ring"><span id="rive-joy-dot" class="joy-dot"></span></span>
+        <span class="joy-ring"><span id="ova-joy-dot" class="joy-dot"></span></span>
         <span>2D Joystick</span>
       </div>
     </div>
     <div class="bar" style="font-size:12px; color:#94a3b8;">
       <div class="pills">
         <span>State Machine:</span>
-        <div id="rive-state-pills" class="pills"></div>
+        <div id="ova-state-pills" class="pills"></div>
       </div>
       <span>Move the pointer to turn the 2.5D head · Keys 1–4 change state</span>
     </div>
@@ -681,10 +681,10 @@ def compile_stage_html(svg_files: List[Path], title: str, antigravity_embed: boo
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Compile Rive-style SVGs into an interactive 60fps HTML Stage")
+    ap = argparse.ArgumentParser(description="Compile studio-style SVGs into an interactive 60fps HTML Stage")
     ap.add_argument("svgs", nargs="+", type=Path, help="Input SVG file(s)")
     ap.add_argument("-o", "--out", type=Path, required=True, help="Output HTML file")
-    ap.add_argument("--title", type=str, default="Rive 2.5D Interactive Vector Stage", help="Document title")
+    ap.add_argument("--title", type=str, default="Studio 2.5D Interactive Vector Stage", help="Document title")
     ap.add_argument("--antigravity-embed", action="store_true", help="Emit Antigravity <agent-embed> themed HTML")
     args = ap.parse_args()
 

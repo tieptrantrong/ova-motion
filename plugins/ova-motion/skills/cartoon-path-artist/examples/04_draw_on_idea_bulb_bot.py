@@ -2,7 +2,7 @@
 """Example 04 (Mode 5: `draw-on`) — Motion & Whiteboard Stroke-Draw Ready: Idea-Bulb Bot!
 
 Demonstrates:
-- Semantic actor `<g id="bot-...">` hierarchy ready for CSS, GSAP, Rive, Lottie, or VideoScribe
+- Semantic actor `<g id="bot-...">` hierarchy ready for CSS, GSAP, Ova Motion, Lottie, or VideoScribe
 - Every stroked contour carries `pathLength="1"` for universal `stroke-dashoffset: 1 -> 0` draw-on
 - Literal `cubic-bezier(...)` inside `@keyframes` (avoids Chromium's silent `var()` linear fallback bug!)
 - Staggered draw-on -> smooth fill fade-in -> idle bulb glow, with `prefers-reduced-motion: reduce` safety

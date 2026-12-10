@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" role="img" aria-label="Interactive Aquarium — Rive 5-Plane Atmospheric World">
-  <title>Interactive Aquarium — Rive 5-Plane Atmospheric World</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" role="img" aria-label="Aquarium — 5-Plane Atmospheric World" data-profile="standalone">
+  <title>Aquarium — 5-Plane Atmospheric World</title>
   <defs>
     <filter id="aq-flt-ray" filterUnits="userSpaceOnUse" x="-80" y="-80" width="640" height="520"><feGaussianBlur stdDeviation="10"/></filter>
     <filter id="aq-flt-sub" filterUnits="userSpaceOnUse" x="-80" y="-80" width="640" height="520"><feGaussianBlur stdDeviation="6"/></filter>

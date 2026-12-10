@@ -4,4 +4,4 @@ tags: [trigger]
 max_turns: 4
 ---
 
-Make a loading spinner animation for my app, as a Rive-like interactive file.
+Make a loading spinner animation for my app, as an interactive vector animation file.

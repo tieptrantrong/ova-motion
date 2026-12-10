@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Example 07 (Rive Mode R2: `rive-neon-rig`) — JcToon-Inspired Pinless Capsule Character Rig.
+"""Example 07 (Studio Mode R2: `neon-rig`) — Pinless Capsule Character Rig.
 
-Inspired by `Marty animation` & `Zombie Character` (`JcToon`) and `Jazz Manouche` on Rive Marketplace:
-- 100% Pinless Common-Tangent Capsule Limbs (`pinless_capsule_path`) nested in `rive_rig_bone_group`
+Highlights:
+- 100% Pinless Common-Tangent Capsule Limbs (`pinless_capsule_path`) nested in `studio_rig_bone_group`
   with exact circular joint pivots (`data-pivot="x,y"`) — rotating any joint NEVER pinches or cracks!
 - Zero black outlines: overlapping limbs separate via tonal depth steps + clipped cast AO shadows
 - Dual Grazing Rim-Lighting: razor-crisp Neon Cyan (`#5ce1e6`) cool rim on left + Warm Amber (`#ffb86c`)
-  key rim on right against a moody dusty-plum Rive spotlight stage!
+  key rim on right against a moody dusty-plum spotlight stage!
 """
 
 from __future__ import annotations
@@ -21,8 +21,8 @@ import cartoon_path_kit as K
 
 
 def build_neon_rig_character() -> str:
-    pal = K.PALETTES["rive-neon-rig"]
-    cv = K.CartoonCanvas(prefix="rig", width=480, height=360, title="Marty Synth Runner — Rive 2.5D Pinless Capsule Rig")
+    pal = K.PALETTES["neon-rig"]
+    cv = K.CartoonCanvas(prefix="rig", width=480, height=360, title="Synth Runner — Studio 2.5D Pinless Capsule Rig")
 
     blur_ao = cv.add_blur_filter("ao", std_dev=4.8)
     blur_sub = cv.add_blur_filter("sub", std_dev=8.5)
@@ -54,9 +54,9 @@ def build_neon_rig_character() -> str:
       }
     """
 
-    # 1. Moody Dusty-Plum-to-Obsidian Rive Stage + Diagonal Spotlight Cone + Ground Contact Shadow
+    # 1. Moody Dusty-Plum-to-Obsidian Stage + Diagonal Spotlight Cone + Ground Contact Shadow
     cv.add(
-        cv.rive_stage_backdrop(
+        cv.studio_stage_backdrop(
             top_color=pal["stage_center"],
             bottom_color=pal["stage_edge"],
             angle_deg=120.0,
@@ -67,7 +67,7 @@ def build_neon_rig_character() -> str:
             spotlight_ry=165.0,
         )
     )
-    cv.add(cv.rive_contact_shadow(238, 324, rx=82, ry=11, color="#07060d", opacity=0.72, blur_std=7.5))
+    cv.add(cv.studio_contact_shadow(238, 324, rx=82, ry=11, color="#07060d", opacity=0.72, blur_std=7.5))
 
     # 2. 2.5D Sculptural Gradients (Far limbs 20% darker than Near limbs for clean lineless separation!)
     skin_grad = cv.add_clay_sphere_gradient(
@@ -116,24 +116,24 @@ def build_neon_rig_character() -> str:
         angle_deg=90.0,
     )
 
-    # 3. Far Right Arm (Seamless JcToon rubber-hose limb behind torso + Warm Forward Rim Light)
+    # 3. Far Right Arm (Seamless rubber-hose limb behind torso + Warm Forward Rim Light)
     sh_far = (260.0, 166.0)
     el_far = (288.0, 198.0)
     wr_far = (274.0, 232.0)
     arm_far_d = K.tapered_limb_path([sh_far, el_far, wr_far], [25.0, 22.5, 19.5])
     fist_far = K.ellipse_path(272, 236, 10.5, 9.5, rot_deg=20)
     cv.add(
-        K.rive_rig_bone_group(
+        K.studio_rig_bone_group(
             "rig-arm-far",
             pivot=sh_far,
             children_svg=(
-                cv.rive_clay_shape(arm_far_d, sleeve_far_grad, rim_light=((-2.0, 1.2), pal["rim_warm"], 0.78, None))
-                + cv.rive_clay_shape(fist_far, skin_grad)
+                cv.studio_clay_shape(arm_far_d, sleeve_far_grad, rim_light=((-2.0, 1.2), pal["rim_warm"], 0.78, None))
+                + cv.studio_clay_shape(fist_far, skin_grad)
             ),
         )
     )
 
-    # 4. Seamless JcToon Rubber-Hose Legs & Futuristic High-Top Sneakers (Unbroken Cyan Rim-Light!)
+    # 4. Seamless Rubber-Hose Legs & Futuristic High-Top Sneakers (Unbroken Cyan Rim-Light!)
     hip_far = (248.0, 224.0)
     knee_far = (270.0, 272.0)
     ank_far = (256.0, 316.0)
@@ -143,12 +143,12 @@ def build_neon_rig_character() -> str:
         tension=0.72,
     )
     cv.add(
-        K.rive_rig_bone_group(
+        K.studio_rig_bone_group(
             "rig-leg-far",
             pivot=hip_far,
             children_svg=(
-                cv.rive_clay_shape(leg_far_d, jeans_far_grad, rim_light=((-2.0, 1.0), pal["rim_cyan"], 0.88, None))
-                + cv.rive_clay_shape(shoe_far_d, shoe_grad, inner_details_svg=f'<path d="M242,323H285V328H242Z" fill="{pal["jacket_mid"]}"/>')
+                cv.studio_clay_shape(leg_far_d, jeans_far_grad, rim_light=((-2.0, 1.0), pal["rim_cyan"], 0.88, None))
+                + cv.studio_clay_shape(shoe_far_d, shoe_grad, inner_details_svg=f'<path d="M242,323H285V328H242Z" fill="{pal["jacket_mid"]}"/>')
             ),
         )
     )
@@ -163,12 +163,12 @@ def build_neon_rig_character() -> str:
         tension=0.72,
     )
     cv.add(
-        K.rive_rig_bone_group(
+        K.studio_rig_bone_group(
             "rig-leg-near",
             pivot=hip_near,
             children_svg=(
-                cv.rive_clay_shape(leg_near_d, jeans_near_grad, rim_light=((2.4, 0.8), pal["rim_cyan"], 0.95, None))
-                + cv.rive_clay_shape(shoe_near_d, shoe_grad, inner_details_svg=f'<path d="M184,324H227V329H184Z" fill="{pal["rim_cyan"]}"/>')
+                cv.studio_clay_shape(leg_near_d, jeans_near_grad, rim_light=((2.4, 0.8), pal["rim_cyan"], 0.95, None))
+                + cv.studio_clay_shape(shoe_near_d, shoe_grad, inner_details_svg=f'<path d="M184,324H227V329H184Z" fill="{pal["rim_cyan"]}"/>')
             ),
         )
     )
@@ -178,14 +178,14 @@ def build_neon_rig_character() -> str:
 
     # Pelvis/Waist dark belt block + Back Collar + Neck tucked cleanly INSIDE Puffy Vest!
     pelvis_d = K.rounded_box_path(206, 214, 54, 20, rx=9.0)
-    upper_body.append(cv.rive_clay_shape(pelvis_d, sleeve_far_grad))
+    upper_body.append(cv.studio_clay_shape(pelvis_d, sleeve_far_grad))
 
     collar_d = K.smooth_closed_path([(214, 140), (254, 143), (258, 156), (210, 154)], tension=0.78)
-    upper_body.append(cv.rive_clay_shape(collar_d, vest_grad, rim_light=((1.6, 1.2), "#ffadc6", 0.7, None)))
+    upper_body.append(cv.studio_clay_shape(collar_d, vest_grad, rim_light=((1.6, 1.2), "#ffadc6", 0.7, None)))
     neck_d = K.pinless_capsule_path((234, 134), (233, 152), r_a=10.0, r_b=10.0)
-    upper_body.append(cv.rive_clay_shape(neck_d, skin_grad, ao_shadow=((0.0, 5.0), "#7d3c34", 0.45, blur_ao)))
+    upper_body.append(cv.studio_clay_shape(neck_d, skin_grad, ao_shadow=((0.0, 5.0), "#7d3c34", 0.45, blur_ao)))
 
-    # Puffy Retro Tech Vest (Marty style! Drawn OVER lower neck base so neck tucks naturally into collar!)
+    # Puffy Retro Tech Vest (Drawn OVER lower neck base so neck tucks naturally into collar!)
     vest_d = K.smooth_closed_path(
         [
             (204, 152),
@@ -208,7 +208,7 @@ def build_neon_rig_character() -> str:
         f'<g filter="url(#{blur_ao})"><path d="{K.ellipse_path(200, 192, 14, 32)}" fill="#180a16" fill-opacity="0.52"/></g>'
     )
     upper_body.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             vest_d,
             fill_paint=vest_grad,
             ao_shadow=((-6.0, -6.0), "#590a1d", 0.38, blur_ao),
@@ -218,7 +218,7 @@ def build_neon_rig_character() -> str:
         )
     )
 
-    # 6. Stylized JcToon 3/4 Capsule Head + Swept Volumetric Hair + Cyan Headphones!
+    # 6. Stylized 3/4 Capsule Head + Swept Volumetric Hair + Cyan Headphones!
     head_parts = []
     head_d = K.smooth_closed_path(
         [
@@ -239,7 +239,7 @@ def build_neon_rig_character() -> str:
         f"</g>"
     )
     head_parts.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             head_d,
             fill_paint=skin_grad,
             subsurface_svg=cheek_sub,
@@ -248,7 +248,7 @@ def build_neon_rig_character() -> str:
         )
     )
 
-    # Clean JcToon Pill Eyes + Confident Smirk + Sculpted Nose
+    # Clean Pill Eyes + Confident Smirk + Sculpted Nose
     for ex, ey, erx, ery in ((234.0, 114.0, 4.2, 6.4), (253.0, 115.0, 3.8, 6.0)):
         head_parts.append(f'<path d="{K.ellipse_path(ex, ey, erx, ery)}" fill="#1b1524"/>')
         head_parts.append(f'<path d="{K.ellipse_path(ex - 1.1, ey - 2.0, 1.4, 1.8)}" fill="#ffffff"/>')
@@ -276,7 +276,7 @@ def build_neon_rig_character() -> str:
     )
     hair_rim_warm = cv.inner_directional_band(hair_d, (-2.4, 2.0), pal["rim_warm"], opacity=0.88)
     head_parts.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             hair_d,
             fill_paint=hair_grad,
             inner_details_svg=hair_rim_warm,
@@ -287,16 +287,16 @@ def build_neon_rig_character() -> str:
     # Glowing Neon-Cyan Earcup Headphone on near side of head!
     earcup_d = K.ellipse_path(206, 114, 9.5, 12.5, rot_deg=-8)
     head_parts.append(
-        cv.rive_clay_shape(
+        cv.studio_clay_shape(
             earcup_d,
             sleeve_near_grad,
             inner_details_svg=f'<path d="{K.ellipse_path(206, 114, 5.2, 7.5, rot_deg=-8)}" fill="none" stroke="{pal["rim_cyan"]}" stroke-width="2.2"/>',
         )
     )
 
-    upper_body.append(K.rive_rig_bone_group("rig-head-bone", pivot=(234, 142), children_svg="".join(head_parts)))
+    upper_body.append(K.studio_rig_bone_group("rig-head-bone", pivot=(234, 142), children_svg="".join(head_parts)))
 
-    # 7. Near Left Arm (Seamless JcToon curved sleeve + Unbroken Neon-Cyan Rim-Light!)
+    # 7. Near Left Arm (Seamless curved sleeve + Unbroken Neon-Cyan Rim-Light!)
     sh_near = (204.0, 162.0)
     el_near = (178.0, 198.0)
     wr_near = (202.0, 224.0)
@@ -304,14 +304,14 @@ def build_neon_rig_character() -> str:
     fist_near = K.ellipse_path(206, 226, 11.0, 9.8, rot_deg=-15)
 
     arm_near_svg = (
-        cv.rive_clay_shape(arm_near_d, sleeve_near_grad, rim_light=((2.4, 1.0), pal["rim_cyan"], 0.95, None))
-        + cv.rive_clay_shape(fist_near, skin_grad, rim_light=((-1.6, 1.2), "#ffe8d1", 0.7, None))
+        cv.studio_clay_shape(arm_near_d, sleeve_near_grad, rim_light=((2.4, 1.0), pal["rim_cyan"], 0.95, None))
+        + cv.studio_clay_shape(fist_near, skin_grad, rim_light=((-1.6, 1.2), "#ffe8d1", 0.7, None))
     )
-    upper_body.append(K.rive_rig_bone_group("rig-arm-near", pivot=sh_near, children_svg=arm_near_svg))
+    upper_body.append(K.studio_rig_bone_group("rig-arm-near", pivot=sh_near, children_svg=arm_near_svg))
 
-    cv.add(K.rive_rig_bone_group("rig-upper-body", pivot=(234, 222), children_svg="".join(upper_body)))
+    cv.add(K.studio_rig_bone_group("rig-upper-body", pivot=(234, 222), children_svg="".join(upper_body)))
 
-    # Subtle Rive Rig HUD Badge in top-left showing active state machine & bone count
+    # Subtle Rig HUD Badge in top-left showing active state machine & bone count
     hud = (
         f'<g id="rig-hud">'
         f'<path d="{K.rounded_box_path(22, 20, 124, 26, rx=13.0)}" fill="#12111d" fill-opacity="0.72" stroke="#363254" stroke-width="1.2"/>'

@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" role="img" aria-label="Marty Synth Runner — Rive 2.5D Pinless Capsule Rig">
-  <title>Marty Synth Runner — Rive 2.5D Pinless Capsule Rig</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 360" width="480" height="360" fill="none" role="img" aria-label="Synth Runner — Studio 2.5D Pinless Capsule Rig" data-profile="standalone">
+  <title>Synth Runner — Studio 2.5D Pinless Capsule Rig</title>
   <defs>
     <filter id="rig-flt-ao" filterUnits="userSpaceOnUse" x="-80" y="-80" width="640" height="520"><feGaussianBlur stdDeviation="4.8"/></filter>
     <filter id="rig-flt-sub" filterUnits="userSpaceOnUse" x="-80" y="-80" width="640" height="520"><feGaussianBlur stdDeviation="8.5"/></filter>

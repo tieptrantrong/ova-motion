@@ -1,11 +1,11 @@
 ---
 name: egg
-description: Build and change egg animations (a Rive-like vector animation editor) with the egg tools: shapes and style, keyframe animations, interactive state machines, view model data binding, lists and repeaters, components, auto layout, bones and constraints. Use whenever a task touches an egg artboard or an .eggproj file.
+description: Build and change Ova Motion animations (an interactive vector animation editor) with the egg tools: shapes and style, keyframe animations, interactive state machines, view model data binding, lists and repeaters, components, auto layout, bones and constraints. Use whenever a task touches an egg artboard or an .eggproj file.
 ---
 
 # egg
 
-egg makes interactive vector animations, like Rive: an **artboard** holds a tree of **shapes**,
+egg makes interactive vector animations: an **artboard** holds a tree of **shapes**,
 **animations** key their properties over time, and **state machines** pick which animation plays
 from **inputs** the app or the pointer sets. A **view model** carries data the app binds to shapes.
 The editor saves `.eggproj` projects; apps play the baked `.egg` file.
