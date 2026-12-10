@@ -1,6 +1,6 @@
 {
   "name": "egg",
-  "description": "Ova Motion (egg), the Rive-like vector animation tool: its plugin for coding agents.",
+  "description": "Ova Motion, the interactive vector animation tool: its plugin for coding agents.",
   "owner": {
     "name": "Tran Tiep"
   },
