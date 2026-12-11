@@ -34,6 +34,22 @@ when children are added; a shape's pivot keeps its place in the box when it is r
 - Mouth shapes for talking: separate groups (`MouthClosed`, `MouthOpen`) shown and hidden with
   `opacity` keys, or one path changed by keys.
 
+## Swapping drawings
+
+A change of shape that a rotation cannot make (an open hand that closes, a mouth that opens, a
+side view that turns to the front) is two drawings in the same group, one shown at a time:
+
+- draw both poses, the second with `opacity` 0, as siblings with clear names (`HandOpen`,
+  `HandPoint`; `Smile`, `MouthOpen`);
+- key both `opacity` tracks with `ease: "hold"` at the moment of the swap (1 → 0 on one, 0 → 1
+  on the other), so they switch in one frame instead of fading through each other;
+- turn or tilt the part as well by rotating the group around its joint (`Pivots`), and hold a
+  pose by keying the same value twice (at 1.5 s and 1.9 s), not with one key;
+- key the swap back in every animation that can interrupt it, so no state is left showing the
+  wrong drawing.
+
+`recipes/rigged-character` opens the mouth this way in its wave and jump.
+
 ## Strokes and fills
 
 - Keep lines that should draw themselves as strokes (not outlined): animate `trim.end`.

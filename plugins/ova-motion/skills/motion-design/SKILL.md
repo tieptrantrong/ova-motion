@@ -75,7 +75,7 @@ Read the one you need with `egg_guide` (`topic` as below; without a topic it lis
 | `concepts/state-machines` | inputs, states, transitions, layers, listeners, how a step runs |
 | `concepts/data` | view model properties, bindings, lists, repeaters |
 | `concepts/components` | reusable components, instances and their inputs |
-| `concepts/layout` | auto layout (row, column, grid), pins for resizing frames |
+| `concepts/layout` | auto layout, pins, responsive screens and breakpoints |
 | `concepts/rigging` | bones, skinning, IK, constraints |
 | `drawing/process` | how to draw anything: brief, block in, look, fix, detail |
 | `drawing/brief` | a request into a brief, when to ask, options, matching what exists |
@@ -102,9 +102,9 @@ Read the one you need with `egg_guide` (`topic` as below; without a topic it lis
 | `drawing/house-style` | style kits and the character contract every cast member keeps |
 | `motion/choreography` | designed motion: thesis, cast, timeline, beats, named moves |
 | `motion/personality` | playful, cozy, calm, premium, energetic as numbers |
-| `motion/physics` | gravity, jumps, squash, weight, springs, floating, arcs, walks in numbers |
+| `motion/physics` | gravity, jumps, squash, springs, arcs, walks in numbers |
 | `motion/defaults-to-avoid` | generated-looking motion defaults |
-| `recipes/...` | worked examples: `recipes/hover-button`, `recipes/toggle-switch`, `recipes/loading-spinner`, `recipes/list-of-cards`, `recipes/bone-arm`, `recipes/icon-set`, `recipes/flat-character`, `recipes/scene-layers`, `recipes/logo-mark`, `recipes/mascot`, `recipes/ovling`, `recipes/pixel-game`, `recipes/picture-book`, `recipes/learning-game`, `recipes/ui-card`, `recipes/value-widget`, `recipes/selection-controls`, `recipes/reaction-button`, `recipes/expression-face`, `recipes/avatar-builder`, `recipes/empty-state`, `recipes/pointer-follow`, `recipes/glass-card`, `recipes/rigged-character` |
+| `recipes/...` | examples: `recipes/hover-button`, `recipes/toggle-switch`, `recipes/loading-spinner`, `recipes/list-of-cards`, `recipes/bone-arm`, `recipes/icon-set`, `recipes/flat-character`, `recipes/scene-layers`, `recipes/logo-mark`, `recipes/mascot`, `recipes/ovling`, `recipes/pixel-game`, `recipes/picture-book`, `recipes/learning-game`, `recipes/ui-card`, `recipes/value-widget`, `recipes/selection-controls`, `recipes/reaction-button`, `recipes/expression-face`, `recipes/avatar-builder`, `recipes/empty-state`, `recipes/pointer-follow`, `recipes/glass-card`, `recipes/rigged-character`, `recipes/responsive-layout` |
 | `reference/tools` | every tool in one table |
 | `reference/pitfalls` | mistakes that look fine but do not work |
 | `reference/scripting` | egg_run_script: many changes in one Luau script, results, dry runs, patterns |

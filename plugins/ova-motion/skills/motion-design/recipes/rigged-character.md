@@ -91,9 +91,17 @@ local headArt = art("Head", "HeadArt", "-6,-6",
   "<g id='Eye'><ellipse cx='32' cy='-48' rx='5.5' ry='8' fill='" .. INK .. "'/><circle cx='34' cy='-51' r='2.2' fill='#ffffff'/></g>" ..
   "<arc id='Brow' cx='31' cy='-56' r='10' start='235' end='305' stroke='" .. HAIR .. "' stroke-width='3.5' stroke-linecap='round'/>" ..
   "<arc id='Smile' cx='38' cy='-26' r='8' start='30' end='120' stroke='" .. INK .. "' stroke-width='3' stroke-linecap='round'/>" ..
+  "<ellipse id='MouthOpen' cx='40' cy='-24' rx='5' ry='6' fill='#7a2630' stroke='" .. INK .. "' stroke-width='2.5' opacity='0'/>" ..
   "<ellipse id='Lid' cx='32' cy='-48' rx='7' ry='9.5' fill='" .. NEAR.skin .. "' opacity='0'/>")
 arm("Near", NEAR)
 local lid, face, torso = headArt.parts.Lid, headArt.parts.Skull, shirt.parts.ShirtCloth
+
+-- A drawing swap: the smile and an open mouth, one shown at a time. "hold" switches them in one
+-- frame; every action keys both, so none leaves the other mouth showing.
+local function mouth(anim, t, open)
+  egg.add_key{animation=anim, id=headArt.parts.Smile, property="opacity", time=t, value=open and 0 or 1, ease="hold"}
+  egg.add_key{animation=anim, id=headArt.parts.MouthOpen, property="opacity", time=t, value=open and 1 or 0, ease="hold"}
+end
 
 -- Pose keys: a few poses per cycle with easing between, never a key every frame.
 -- fall: the body's y eases like gravity, ease_in where it drops, ease_out where it rises.
@@ -141,6 +149,7 @@ pose("jump", 0.22, with({y=10, Spine=-80, ThighNear=52, ShinNear=70, ThighFar=56
 pose("jump", 0.5, with({y=-38, Spine=-92, ThighNear=62, ShinNear=60, ThighFar=66, ShinFar=64, ArmNear=120, ArmFar=130, ForeNear=-30}), "ease_in")
 pose("jump", 0.78, with({y=10, Spine=-82, ThighNear=52, ShinNear=70, ThighFar=56, ShinFar=66, ArmNear=160}), "ease_out")
 pose("jump", 1.1, REST)
+mouth("jump", 0, false) mouth("jump", 0.22, true) mouth("jump", 0.78, false)
 
 -- Wave: the arm comes forward at chest height and the hand waves below the chin. A big cartoon
 -- head fills the space above the shoulder, so an arm raised there would cross the face.
@@ -150,6 +159,7 @@ pose("wave", 0.25, with({ArmNear=110, ForeNear=-25, Head=86}))
 for i, t in ipairs({0.45, 0.65, 0.85, 1.05}) do pose("wave", t, {ForeNear=(i % 2 == 1) and -60 or -25}) end
 pose("wave", 1.25, with({ArmNear=110, ForeNear=-25, Head=86}))
 pose("wave", 1.6, REST)
+mouth("wave", 0, false) mouth("wave", 0.25, true) mouth("wave", 1.25, false)
 
 -- Blink: a lid over the eye, twice at uneven times in a 5.3 s loop.
 egg.add_animation{name="blink", seconds=5.3, loop="loop"}
@@ -203,6 +213,9 @@ egg.add_state{machine=M, layer="Face", name="blink", animation="blink"}
   a layer of its own (it animates only the lid, so it plays over every state).
 - **Actions**: transitions from `"any"` for triggers, back to the gait with `exit_time` 1. A
   trigger only on transitions out of idle is lost while the machine is still blending.
+- **Swap drawings for what rotation cannot do**: a mouth that opens, a hand that changes shape.
+  Both drawings sit in the same bone, the second at `opacity` 0, and `"hold"` keys switch them
+  (`drawing/animation-ready`). Key the swap in every action that can interrupt another.
 - **Keep hands off the face**: with a big cartoon head, an arm raised above the shoulder crosses
   the face; wave in front of the chest, below the chin, and check the frames.
 - **Check every state**: `egg_render` with `filmstrip: true` and `animation` for each cycle (the

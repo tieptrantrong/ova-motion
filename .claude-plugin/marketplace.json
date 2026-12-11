@@ -8,7 +8,7 @@
     {
       "name": "ova-motion",
       "source": "./plugins/ova-motion",
-      "version": "0.6.1",
+      "version": "0.6.2",
       "description": "Draw and animate with Ova Motion: connects to your Ova Motion cloud projects (app.ovamotion.com/mcp, sign in once) and brings the motion-design and vector-illustration skills.",
       "skills": [
         "./skills/motion-design",
