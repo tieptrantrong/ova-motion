@@ -1,23 +1,24 @@
 ---
-name: cartoon-path-artist
+name: vector-illustration
 description: >-
-  Studio-grade SVG vector `<path>` illustration and character-rigging skill.
-  Creates lineless 2.5D dimensional clay/plush mascots (4-stop spherical
-  bounce gradients, subsurface warmth, glassy 3D inset eyes & additive firefly glows),
-  rim-lit pinless capsule character rigs (`data-pivot` hierarchical bones ready for Ova Motion/CSS/GSAP
-  state machines), multi-depth atmospheric vector worlds (volumetric light shafts & parallax planes),
-  outlined editorial cartoons, die-cut vinyl stickers, brush-pen doodles, and `pathLength="1"`
-  self-drawing path animations. Includes zero-dependency Python geometry/shading engine
-  (`cartoon_path_kit.py`), Bezier/filter auditor (`audit_cartoon_svg.py`), and fast `resvg` 6x
-  vector-zoom visual QA (`render_and_inspect.py`). Activate whenever the user asks for studio-style
-  vector characters/scenes, cartoon SVG `<path>` art, mascots, stickers, or "beautiful path art".
+  Draw vector illustrations as clean SVG paths: mascots and characters (lineless 2.5D clay,
+  outlined cartoon, cel-shaded sticker, brush pen), character rigs with hierarchical bones
+  (`data-pivot`) ready to animate in Ova Motion, CSS or GSAP, layered scenes, and self-drawing
+  line art. Comes with a Python geometry and shading kit, an SVG auditor and a render-and-zoom
+  check. Use when asked for an SVG character, mascot, sticker, icon illustration or scene, or
+  for path art that must look finished rather than generic.
 ---
 
-# Cartoon Path Artist (v2 — Studio Vector `<path>` Engine)
+# Vector illustration
 
-Design and render **commercial studio-grade vector `<path>` illustrations and character rigs** using exact G1 Cubic Béziers, 2.5D sculptural lighting, pinless capsule joints, and mandatory multi-zoom visual QA.
+Design and render vector illustrations and character rigs as SVG paths: smooth cubic Béziers,
+consistent lighting, joints that do not break when they rotate, and a visual check at several
+zoom levels before anything is called done.
 
-> **Core Philosophy:** Never hand-guess raw 20-knot Bézier coordinate strings or dump flat lifeless shapes onto a white box. Let the AI design **appeal, silhouette, lighting mood, and rig hierarchy**, while [cartoon_path_kit.py](./scripts/cartoon_path_kit.py) computes **0.00°-kink Cubic Béziers, 4-stop spherical clay gradients, subsurface bounce glows, shifted even-odd rim-lights, and pinless joint capsules**.
+> **Approach:** do not hand-type long Bézier coordinate strings or settle for flat shapes on a
+> white box. Decide the appeal, silhouette, light and rig hierarchy yourself, and let
+> [cartoon_path_kit.py](./scripts/cartoon_path_kit.py) compute the curves, gradients, rim light
+> and joint capsules.
 
 ---
 

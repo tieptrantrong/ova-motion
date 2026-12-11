@@ -1,17 +1,14 @@
-# Cartoon Path Artist v2 (`cartoon-path-artist`) — Studio Vector Engine
+# Vector illustration (`vector-illustration`)
 
-An **in-depth Agent Skill that helps an AI draw studio-grade vector `<path>` (SVG)
-art**, working with **Google Antigravity**, **Claude Code**, **Codex**, **Cursor** and **OpenCode**.
-
-100% Python standard library (no outside `pip` or `npm` packages). It brings a sculpting engine for
-**lineless 2.5D clay/plush** looks, **subsurface bounce glow**, **grazing rim light** and a **pinless
-capsule bone rig (`data-pivot`)**, together with the best of **6 open-source
-GitHub repositories** (`MengTo/Skills`, `arlinamid/draw-better-svg`, `Griffin2/claudedraw`,
+An agent skill for drawing vector illustrations as SVG paths, for Claude Code, Codex, Antigravity,
+Cursor and OpenCode. It uses only the Python standard library. It covers lineless 2.5D clay and
+plush looks, rim light and a capsule bone rig (`data-pivot`), and draws on ideas from six
+open-source projects (`MengTo/Skills`, `arlinamid/draw-better-svg`, `Griffin2/claudedraw`,
 `nolangz/pixel2motion`, `JDhruv14/line-art-animation`, `code-katz/claude-illustrate-skill`).
 
 ---
 
-## Seven style modes (Studio 2.5D and classic 2D vector)
+## Seven style modes
 
 | Group | Mode | Inspiration and `<path>` technique |
 |---|---|---|
@@ -28,7 +25,7 @@ GitHub repositories** (`MengTo/Skills`, `arlinamid/draw-better-svg`, `Griffin2/c
 ## Folder layout
 
 ```text
-cartoon-path-artist/
+vector-illustration/
 ├── SKILL.md                                    # The 7-mode router (R1–R3 and C1–C4) and the 6-step process
 ├── references/
 │   ├── studio-25d-craft.md           # 5 studio 2.5D laws: clay gradient, subsurface, rim light, pinless rig
@@ -36,7 +33,7 @@ cartoon-path-artist/
 │   ├── path-anatomy-and-construction.md        # Head/body proportions, 3/4 Loomis head, 2-bone IK and the handedness rule
 │   └── bezier-craft-and-antipatterns.md        # 16 classic AI SVG mistakes, their fixes, and a 10/10 scoring rubric
 ├── scripts/
-│   ├── cartoon_path_kit.py                     # Python engine v2: G1 cubic Béziers, Studio 2.5D clay, rim light, pinless rig, eyes
+│   ├── cartoon_path_kit.py                     # Python kit: G1 cubic Béziers, Studio 2.5D clay, rim light, pinless rig, eyes
 │   ├── audit_cartoon_svg.py                    # Linter for path geometry, dangling url(#), filter clipping and an X-ray SVG
 │   └── render_and_inspect.py                   # Fast PNG export (resvg), true-vector 6x zoom, QA strip and contact sheet
 └── examples/

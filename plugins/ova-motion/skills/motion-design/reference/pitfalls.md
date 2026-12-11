@@ -33,3 +33,7 @@ Things that look right and do not work.
 - **Formulas with `value`.** The variable in a binding formula is `x`.
 - **Ids from one artboard in another.** Ids change between projects; look them up with
   `egg_inspect` each time.
+- **Handing over an SVG as if it were the runtime.** `egg_export_video` with an `.svg` out writes
+  one SVG that plays, clicks and hovers included, and lists what it drops: drags, sound, typing,
+  a view model an app sets. Read that list; when it matters, hand over the runtime file
+  (`egg_bake`) or `egg html5` instead.

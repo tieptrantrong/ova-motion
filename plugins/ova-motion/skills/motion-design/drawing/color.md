@@ -40,3 +40,13 @@ from that ramp instead of inventing unrelated colours.
 | Nature | `#15803d` `#22c55e` `#86efac` `#713f12` `#fefce8` + accent `#f97316` |
 | Night | `#1e1b4b` `#4338ca` `#818cf8` `#0b1020` `#e0e7ff` + accent `#facc15` |
 | Candy | `#db2777` `#f472b6` `#fbcfe8` `#4a044e` `#fff1f2` + accent `#14b8a6` |
+
+## Palette by role
+
+Give each colour a role and use the roles, not loose hex values: `ink` (outlines, text),
+`paper` (background), `main` (the subject), `shade` and `light` (its cel steps), `accent`
+(one or two, for what must be seen first). Keep the roles in one place (a comment at the top
+of the script, or `drawing/house-style`'s kit) and fill every part from them; then a new
+palette (a brand, a dark mode, a season) is one change. Budget: the roles above and no more,
+two accents at most. `egg_inspect` `section: "style"` lists the colours in use: anything that
+is not a role is a stray to remove.

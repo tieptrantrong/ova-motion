@@ -1,9 +1,9 @@
 ---
-name: egg
-description: Build and change Ova Motion animations (an interactive vector animation editor) with the egg tools: shapes and style, keyframe animations, interactive state machines, view model data binding, lists and repeaters, components, auto layout, bones and constraints. Use whenever a task touches an egg artboard or an .eggproj file.
+name: motion-design
+description: Draw and animate interactive vector graphics with Ova Motion (an editor and runtime like Rive): animated UI for apps and sites (buttons with hover and press, like and reaction buttons, toggles, sliders, tab bars, loading spinners, progress bars, animated icons, logo animations, empty states), characters and mascots that move, blink or follow the pointer (bones, expressions), illustrations, scenes and small games, turning an SVG or a logo into an animation (strokes that draw themselves on, bounces, morphs), with state machines, data binding and export to GIF, video, HTML5 or the app runtimes. Use for any request to make, animate, check or export such an animation or interactive graphic, even when Ova Motion, Rive or a file is not named, and whenever a task makes, opens or checks an .eggproj or .egg file (readable text, smooth motion, lint). Not for a plain CSS or code-only transition the user asks to write by hand, charts, or photo editing.
 ---
 
-# egg
+# Motion design
 
 egg makes interactive vector animations: an **artboard** holds a tree of **shapes**,
 **animations** key their properties over time, and **state machines** pick which animation plays
@@ -16,20 +16,19 @@ Every call takes `"project"` (a cloud project id, `egg_list_projects`) on the cl
 
 ## How to work
 
-1. **Look first**: `egg_inspect` (narrow it with `section` or `node` on big artboards). Ids look
+1. **Look first**: `egg_inspect` (`section` or `node` narrow it). Ids look
    like `12@345`; names are for people. Most tools take a state, animation, machine, input or
    component by name or id; shapes always by id.
 2. **Change in batches**: for more than a few changes write a script for `egg_run_script`
    (`reference/scripting`): every tool is `egg.<name>{...}` in Luau, with loops and arithmetic,
    all or nothing, `dry_run` to try it first. `egg_search_api` looks functions up. `egg_apply` also
-   runs many calls at once, and `"$N"` stands for what step N returned (the id it made). Either
-   beats one call per round trip.
+   batches calls (`"$N"` is what step N returned).
 3. **Check**: `egg_validate` after building or changing a state machine; `egg_render` to look at the
    result (`time` and `animation` for a moment; `filmstrip: true` for a strip of frames, with
    `machine` and `steps` for a state machine); `egg_lint_drawing` and `egg_lint_motion` to measure.
 4. **Answer** in a sentence or two: what you changed, and anything you could not do. Done only
    after a fresh render and the lints, every error fixed and any warning explained. A reviewer
-   agent (`egg-reviewer`), where there is one, gives a second opinion on bigger work.
+   agent (`motion-reviewer`), where there is one, gives a second opinion on bigger work.
 
 ## Drawing
 
@@ -90,11 +89,11 @@ Read the one you need with `egg_guide` (`topic` as below; without a topic it lis
 | `games/scripting` | node scripts for game rules: step, input, draw, hits, tile maps |
 | `drawing/composition` | space, focus, balance, proportions, depth |
 | `drawing/color` | palettes, value, cel shading, matching the artboard |
-| `drawing/styles` | line icons, glyphs, flat, glossy UI, isometric, mascots, logos, scenes |
-| `drawing/construction` | faces, characters, animals, plants, buildings, weather, UI pieces from simple shapes |
+| `drawing/styles` | icons, flat, glossy UI, isometric, logos, emblems, emoji, scenes |
+| `drawing/construction` | faces, animals, plants, buildings, UI from simple shapes |
 | `drawing/animation-ready` | groups, pivots, faces, strokes and layers that animate well |
-| `drawing/direction` | the direction before building: world, palette, shape, light, motion, the bold place |
-| `drawing/defaults-to-avoid` | generated-looking defaults (dark void, glow, centred, generic faces) |
+| `drawing/direction` | world, palette, shape, light, motion, chosen before building |
+| `drawing/defaults-to-avoid` | generated-looking drawing defaults |
 | `drawing/critique` | how to look at your drawing and the checklist |
 | `drawing/brand` | BRAND.md: the product's look and motion kept across projects |
 | `drawing/illustrate` | mascots, rigs and scenes: a style, `art` pieces, the QA board |
@@ -102,8 +101,8 @@ Read the one you need with `egg_guide` (`topic` as below; without a topic it lis
 | `motion/choreography` | designed motion: thesis, cast, timeline, beats, named moves |
 | `motion/personality` | playful, cozy, calm, premium, energetic as numbers |
 | `motion/physics` | gravity, jumps, squash, weight, springs, floating, arcs, walks in numbers |
-| `motion/defaults-to-avoid` | generated-looking motion (fade up on everything, even stagger, pop from 0) |
-| `recipes/...` | worked examples: `recipes/hover-button`, `recipes/toggle-switch`, `recipes/loading-spinner`, `recipes/list-of-cards`, `recipes/bone-arm`, `recipes/icon-set`, `recipes/flat-character`, `recipes/scene-layers`, `recipes/logo-mark`, `recipes/mascot`, `recipes/ovling`, `recipes/pixel-game`, `recipes/picture-book`, `recipes/learning-game`, `recipes/ui-card` |
+| `motion/defaults-to-avoid` | generated-looking motion defaults |
+| `recipes/...` | worked examples: `recipes/hover-button`, `recipes/toggle-switch`, `recipes/loading-spinner`, `recipes/list-of-cards`, `recipes/bone-arm`, `recipes/icon-set`, `recipes/flat-character`, `recipes/scene-layers`, `recipes/logo-mark`, `recipes/mascot`, `recipes/ovling`, `recipes/pixel-game`, `recipes/picture-book`, `recipes/learning-game`, `recipes/ui-card`, `recipes/value-widget`, `recipes/selection-controls`, `recipes/reaction-button`, `recipes/expression-face`, `recipes/avatar-builder`, `recipes/empty-state`, `recipes/pointer-follow`, `recipes/glass-card` |
 | `reference/tools` | every tool in one table |
 | `reference/pitfalls` | mistakes that look fine but do not work |
 | `reference/scripting` | egg_run_script: many changes in one Luau script, results, dry runs, patterns |

@@ -1,5 +1,5 @@
 ---
-name: egg-reviewer
+name: motion-reviewer
 description: Reviews an Ova Motion (.eggproj) drawing or animation against its brief with fresh eyes, without changing it - renders the QA board and filmstrips, scores a rubric 0-4 and lists problems P0-P3. Use after building or changing a character, icon, scene or animation, before telling the user it is done.
 tools: [Read, Glob, mcp__plugin_ova-motion_ova-motion__egg_render, mcp__plugin_ova-motion_ova-motion__egg_inspect, mcp__plugin_ova-motion_ova-motion__egg_lint_drawing, mcp__plugin_ova-motion_ova-motion__egg_lint_motion, mcp__plugin_ova-motion_ova-motion__egg_validate, mcp__plugin_ova-motion_ova-motion__egg_guide]
 ---

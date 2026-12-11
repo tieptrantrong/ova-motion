@@ -35,7 +35,8 @@ joins the last point to the first. `egg_path_op` turns a basic shape into an edi
 - `egg_set_stroke`: colour, width, cap, join, align (center, inside, outside), dash lengths, and
   **trim** (`trim_start`, `trim_end`, `trim_offset`, 0..1 of the outline) to draw part of a path;
   animate `trim.end` for a line that draws itself.
-- `egg_set_effects`: drop shadows, inner shadows and blur; the list replaces the old one.
+- A **solo** group shows one child at a time (swappable parts: mouths, hair, icons): `egg_set` `solo` true, then `active` a child; an animation switches by keying each child's `layout.collapsed` (1 hidden, 0 shown, ease `hold`).
+- `egg_set_effects`: drop shadows, inner shadows, blur and `feather` (the fill itself goes soft: glows, soft light, frosted glass); the list replaces the old one.
 - `egg_set_look`: blend mode; `mask: true` makes a shape mask the siblings above it; `clip: true`
   on a group or frame hides what spills out; `hidden`, `locked`.
 
@@ -44,7 +45,11 @@ joins the last point to the first. `egg_path_op` turns a basic shape into an edi
 Add with `egg_add_shape` kind `text` and `text`. `egg_set_text` changes content, font, size,
 weight (100..900), italic, underline, strike, align, `line_height` (a multiplier),
 `letter_spacing` (px) and `auto`: `width` grows to fit, `height` wraps at the box width, `fixed`
-keeps the box. Fill colour is `egg_set` `fill`.
+keeps the box. Fill colour is `egg_set` `fill`. A box that grows to fit has no room to align
+in: for centred text give `auto` `height` (or `fixed`) with the align, then `egg_set` `w`. A label
+centred in a button or tab: make the text the button's full size, `auto` `fixed`, `align`
+`center`, `valign` `middle`; never place it by a guessed `y`. Text
+is drawn in Inter unless a font is added with `egg_add_font` (Google Fonts).
 
 ## Import
 

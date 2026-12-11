@@ -22,7 +22,7 @@ Synthesized from empirical audits across open-source vector illustration benchma
 
 ## 2. Top 16 AI Cartoon SVG Failure Modes & Exact Fixes
 
-| # | Symptom ("AI Slop SVG") | Root Cause | Exact Fix in `cartoon-path-artist` |
+| # | Symptom ("AI Slop SVG") | Root Cause | Fix in `vector-illustration` |
 |---|---|---|---|
 | 1 | Lumpy / dented curves (`near-kink`) | Hand-typed `C` handles not collinear across an anchor (`4°–18°` jump) | Pass anchor points through `smooth_closed_path()` / `smooth_open_path()` + verify `kinks=0` via `audit_cartoon_svg.py` |
 | 2 | Faceted polygon curves (`faceted-curve`) | Approximating tubes/blobs with dozens of short `L` segments | Use `tapered_limb_path()` with G1 Cubic Bézier rails & `_g1_round_cap_cubics()` |

@@ -1,7 +1,7 @@
 {
   "name": "ova-motion",
   "displayName": "Ova Motion",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Ova Motion: draw characters, icons and interactive vector animations by asking. Builds .eggproj projects with the Ova Motion (egg) tools, checks them, renders previews and exports runtime files.",
   "author": {
     "name": "Ova Motion",

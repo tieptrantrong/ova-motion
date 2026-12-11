@@ -39,7 +39,7 @@ Pass `r` itself wherever an id goes (`id=r`, `parent=r`); it stands for `r.id`.
   as `+`/`-` lines of the `egg_inspect` listing. `render: true` adds a picture of the result.
 - The sandbox has `table`, `string`, `math`, `utf8` and `bit32`; no files, network or clock. A
   script may run for a few seconds and make up to 20000 tool calls.
-- Not in scripts: `egg_render`, `egg_apply`, `egg_trace`, `egg_add_image` (call those directly).
+- Not in scripts: `egg_render`, `egg_apply`, `egg_trace`, `egg_add_image`, `egg_add_font` (call those directly).
 
 ## Drawing pieces: `art`
 

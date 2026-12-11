@@ -85,7 +85,29 @@ they go 1.4 x faster), keep a tick's move smaller than the thinnest wall.
 - Puzzles: the board as data, undo and restart from the start, every level checked
   solvable.
 
-## 7. Screens and HUD
+## 7. Look: the first frame sells it
+
+A still of the play screen must already read as the game. Check it with `egg_render
+{ played: true, time: 2 }` before calling it done.
+
+- **The hero is big and clear**: 15–25% of the screen's height (a 32 px sprite on a 300 px
+  screen, drawn at 4 px per pixel), the strongest contrast on screen, facing where it goes.
+  A hero under 10% of the height reads as a speck.
+- **The verb is visible**: the obstacle, gap, coin or enemy the player meets first is on
+  screen in the first second, not after a long empty run.
+- **Depth in layers**: sky or far backdrop (low contrast), a middle layer that scrolls slower
+  (hills, buildings, clouds), the ground with detail (a top edge, tiles, tufts, stones), then
+  the actors. A flat ground band and a flat sky is a placeholder, not a look.
+- **One palette** for everything (`drawing/pixel-art` for 8-bit, `drawing/color` otherwise);
+  the actors brighter and more saturated than the backdrop.
+- **Motion everywhere small**: the backdrop drifts, the idle hero breathes or blinks, coins
+  bob; a frozen screen looks broken.
+- **The HUD's type matches the art**: add a font with `egg_add_font` (pixel looks:
+  "Pixelify Sans", "Silkscreen", "Press Start 2P"; it says whether the font has Vietnamese
+  letters, and "VT323" does) and set it with `egg_set_text font=`. Without one, text is Inter.
+  Write the HUD in the player's language; a font without its letters shows gaps.
+
+## 8. Screens and HUD
 
 - Title (name, how to play, start), play, pause, game over (score, best, again). A press
   restarts without hunting for a button.
@@ -93,9 +115,10 @@ they go 1.4 x faster), keep a tick's move smaller than the thinnest wall.
   (`drawing/color`); never colour alone for meaning.
 - Keep the best score in a view model property the app can save.
 
-## 8. Done
+## 9. Done
 
 - The loop runs start → play → lose → restart with no dead end (`egg_add_script` reports
   script errors; play it with `egg_play`).
 - A fresh player gets the verb within 30 s without being told.
+- The play screen passes the look checks of section 7 in a played render, not only the lints.
 - The whole artboard passes `egg_lint_drawing` and `egg_validate`.

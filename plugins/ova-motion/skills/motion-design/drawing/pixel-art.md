@@ -47,8 +47,9 @@ art.place{x=40, y=40, width=64, height=64, name="Coin",
   never only black mixed in. Dithering (a checkerboard of two colours) for big gradients only.
 - **No pillow shading** (dark all round the edge, light in the middle): shade from the light.
 - **Colours per sprite**: 3 plus see-through for the NES look, 4 for Game Boy, up to 8 for 16-bit.
-- **Text**: a pixel font is pixels too (rows of characters per glyph) or a blocky font at a
-  whole size; keep the HUD on the same grid.
+- **Text**: a pixel font added with `egg_add_font` ("Pixelify Sans", "Silkscreen", "Press Start 2P";
+  "VT323" for Vietnamese) at a whole multiple of its pixel size, or letters drawn as pixels;
+  keep the HUD on the same grid.
 
 ## Animation
 

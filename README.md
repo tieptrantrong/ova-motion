@@ -9,9 +9,9 @@ the result inside the chat.
 | Part | What it does |
 |---|---|
 | MCP server `ova-motion` | ~60 tools: create projects, add shapes, keys and state machines, lint drawings and motion, render previews and filmstrips, play the result (`egg_play`), export |
-| Skill `egg` | How to use Ova Motion well: concepts, recipes, drawing and motion guides |
-| Skill `cartoon-path-artist` | Drawing cartoon characters as clean vector paths, with a QA board |
-| Agent `egg-reviewer` | Reviews a finished drawing or animation against its brief (Claude, Antigravity) |
+| Skill `motion-design` | Animated UI (buttons, toggles, sliders, spinners, like buttons), characters, logos, icons, scenes and small games in Ova Motion: concepts, 23 recipes, drawing and motion guides |
+| Skill `vector-illustration` | SVG mascots, characters, stickers and scenes as clean vector paths, with a Python kit, an auditor and a QA board |
+| Agent `motion-reviewer` | Reviews a finished drawing or animation against its brief (Claude, Antigravity) |
 | Stop hook | Before the agent says it is done, the projects it changed must pass `egg lint` (Claude, Codex) |
 
 ## Install
