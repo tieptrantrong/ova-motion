@@ -2,7 +2,7 @@
 
 Cases for `claude plugin eval` (the manifest points it here with `experimental.evals`).
 
-- `trigger-*` (11) and `no-trigger-*` (10): does the `motion-design` skill fire for requests that need it,
+- `trigger-*` (16) and `no-trigger-*` (10): does the `motion-design` skill fire for requests that need it,
   and stay quiet for the rest. Cheap: no MCP server needed.
 
       claude plugin eval . --tag trigger --ablation none

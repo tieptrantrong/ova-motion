@@ -33,16 +33,17 @@ report: they measure, you judge.
 | Physically possible | every object rests, stands, floats, sits in or hangs from something and could stay there; one wind, light and scale; figures have a pose with weight over a foot, not stacked ovals |
 | Motion | eased, one lead move, staggers short, no hitches or dead time; states change clearly |
 | Ready to animate | named groups, pivots at joints, parts a machine drives are separate |
+| Not generic | no default glow, gradient, glass, sparkle icons or badges without a purpose; words say what happens (no "Get Started", buzzwords or invented numbers); every control has its states; it would not fit any other product |
 
 Use `egg_guide` (`drawing/critique`, `drawing/illustrate`, `drawing/physical`, `drawing/figure`,
-`motion/choreography`, `motion/physics`, `motion/defaults-to-avoid`) when you need the bar for a criterion. Score what you see, not what
+`motion/choreography`, `motion/physics`, `motion/defaults-to-avoid`, `drawing/anti-slop`) when you need the bar for a criterion. Score what you see, not what
 was meant: 2 is "works but plain or with a visible flaw", 3 "good", 4 "would ship in a
 marketplace".
 
 ## Report
 
 ```
-Scores: brief 3, glance 2, values 3, composition 4, physics 3, motion 2, ready 3  (20/28)
+Scores: brief 3, glance 2, values 3, composition 4, physics 3, motion 2, ready 3, generic 2  (22/32)
 P0 (broken): ...
 P1 (wrong for the brief or clearly ugly): ...
 P2 (visible flaw): ...

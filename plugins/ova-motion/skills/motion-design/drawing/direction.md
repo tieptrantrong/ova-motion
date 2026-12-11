@@ -7,7 +7,7 @@ animated piece. Skip it for small changes to existing art: there the artboard is
 
 ## Pass 1: write the direction
 
-Six lines, before any shape:
+Seven lines, before any shape:
 
 ```
 world     a night bakery for a kids' reading app: warm ovens, flour, sleepy cats
@@ -16,6 +16,7 @@ shape     round and soft; one sharp accent (the knife glint)
 light     warm, from the oven at the lower left; cool fill from the window
 motion    cozy (motion/personality): ease_out entrances 0.5-0.7 s, small spring landings
 bold      the oven glow on the cat's face: the one place that gets the strongest colour
+read      a cozy reading-app scene for kids, ENERGY 2 / RHYTHM 1 / MOTION 2 (`drawing/anti-slop`)
 ```
 
 - **World** comes from the subject and its audience, not from "modern" or "clean". Name real

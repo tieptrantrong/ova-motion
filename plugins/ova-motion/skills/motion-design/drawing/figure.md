@@ -75,7 +75,8 @@ points, tilted the other way), knees, ankles, elbows, wrists.
 Use `drawing/construct` markup: `curve` for the ribcage, pelvis, hair and clothes; `capsule`
 for tapered limb segments with `pivot` at each joint; `shade` with one `light`; no `mirror` on
 a 3/4 figure (the two sides differ). Order back to front: far limbs (darker), torso, head, near
-limbs, hands. Give the figure a `physics` relation (`stand Ground`) so the lint checks the feet.
+limbs, hands. Give the figure a `physics` relation (`stand Ground`) so the lint checks the feet. `recipes/rigged-character` is a worked example:
+a cartoon kid in profile, each part constructed and imported into its bone.
 
 Check with `egg_render { qa: true }` and ask: is there one clear line of action, does the
 weight sit over the feet, do the masses overlap, do limbs taper and bend, does the silhouette
